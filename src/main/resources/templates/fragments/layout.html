@@ -14,6 +14,8 @@
         <div class="navbar-nav me-auto">
             <th:block th:if="${usuarioLogado != null and usuarioLogado.agente}">
                 <a class="nav-link" th:href="@{/clientes}">Clientes</a>
+                <a class="nav-link" th:href="@{/agentes}">Agentes</a>
+                <a class="nav-link" th:href="@{/agentes/meu}">Meu cadastro</a>
             </th:block>
             <th:block th:if="${usuarioLogado != null and usuarioLogado.cliente}">
                 <a class="nav-link" th:href="@{/clientes/meu}">Meu cadastro</a>
@@ -22,7 +24,8 @@
         <div class="navbar-nav align-items-center">
             <th:block th:if="${usuarioLogado == null}">
                 <a class="nav-link" th:href="@{/login}">Entrar</a>
-                <a class="nav-link" th:href="@{/cadastro/cliente}">Cadastrar</a>
+                <a class="nav-link" th:href="@{/cadastro/cliente}">Sou cliente</a>
+                <a class="nav-link" th:href="@{/cadastro/agente}">Sou agente</a>
             </th:block>
             <th:block th:if="${usuarioLogado != null}">
                 <span class="navbar-text me-3" th:text="${usuarioLogado.username}"></span>

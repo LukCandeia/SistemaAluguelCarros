@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Editar cadastro')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container mb-5">
+    <h1 class="h3 mb-3">Editar cadastro</h1>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <form th:object="${agente}" method="post" th:action="@{/agentes/{id}(id=${agente.id})}">
+        <th:block th:replace="~{agentes/campos :: campos('')}"></th:block>
+
+        <button class="btn btn-primary" type="submit">Salvar</button>
+        <a class="btn btn-secondary" th:href="@{/agentes/{id}(id=${agente.id})}">Cancelar</a>
+    </form>
+</main>
+</body>
+</html>

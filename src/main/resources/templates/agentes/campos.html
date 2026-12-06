@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/* Campos do agente, reutilizados na edição (p = '') e no autocadastro (p = 'agente.'). */-->
+<th:block th:fragment="campos(p)">
+        <div class="card mb-3"><div class="card-body row g-3">
+            <h2 class="h6">Dados da instituição</h2>
+            <div class="col-md-6">
+                <label class="form-label">Nome</label>
+                <input class="form-control" th:field="*{__${p}__nome}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{__${p}__nome}"></div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Tipo</label>
+                <select class="form-select" th:field="*{__${p}__tipo}" th:errorclass="is-invalid">
+                    <option value="">Selecione</option>
+                    <option th:each="t : ${tiposAgente}" th:value="${t}" th:text="${t.descricao}"></option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{__${p}__tipo}"></div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">CNPJ</label>
+                <input class="form-control" th:field="*{__${p}__cnpj}" th:errorclass="is-invalid"
+                       placeholder="00.000.000/0000-00">
+                <div class="invalid-feedback" th:errors="*{__${p}__cnpj}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Telefone</label>
+                <input class="form-control" th:field="*{__${p}__telefone}" th:errorclass="is-invalid"
+                       placeholder="(31) 3333-4444">
+                <div class="invalid-feedback" th:errors="*{__${p}__telefone}"></div>
+            </div>
+        </div></div>
+
+        <th:block th:replace="~{fragments/endereco :: endereco(${p})}"></th:block>
+</th:block>
+</body>
+</html>

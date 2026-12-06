@@ -18,8 +18,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/login", "/cadastro/**", "/css/**", "/error").permitAll()
-                        .requestMatchers("/clientes").hasRole("AGENTE")
+                        .requestMatchers("/", "/login", "/cadastro/**", "/css/**", "/error", "/acesso-negado").permitAll()
+                        .requestMatchers("/clientes", "/agentes").hasRole("AGENTE")
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/login")
@@ -29,7 +29,8 @@ public class SecurityConfig {
                         .permitAll())
                 .logout(logout -> logout
                         .logoutUrl("/logout")
-                        .logoutSuccessUrl("/login?saiu"));
+                        .logoutSuccessUrl("/login?saiu"))
+                .exceptionHandling(ex -> ex.accessDeniedPage("/acesso-negado"));
         return http.build();
     }
 

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cadastro de agente')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container mb-5">
+    <h1 class="h3 mb-1">Cadastro de agente</h1>
+    <p class="text-muted mb-3">Para empresas e bancos responsáveis pela análise financeira dos pedidos.</p>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <form th:object="${form}" th:action="@{/cadastro/agente}" method="post">
+        <div class="card mb-3"><div class="card-body row g-3">
+            <h2 class="h6">Acesso</h2>
+            <div class="col-md-6">
+                <label class="form-label" for="email">E-mail</label>
+                <input class="form-control" type="email" th:field="*{email}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{email}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="senha">Senha</label>
+                <input class="form-control" type="password" th:field="*{senha}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{senha}"></div>
+            </div>
+        </div></div>
+
+        <th:block th:replace="~{agentes/campos :: campos('agente.')}"></th:block>
+
+        <button class="btn btn-primary" type="submit">Cadastrar</button>
+        <a class="btn btn-secondary" th:href="@{/login}">Já tenho conta</a>
+    </form>
+</main>
+</body>
+</html>

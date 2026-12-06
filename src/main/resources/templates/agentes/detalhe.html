@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agente')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <div class="card mb-4">
+        <div class="card-body">
+            <h1 class="h4 card-title">
+                <span th:text="${agente.nome}"></span>
+                <span class="badge bg-secondary align-middle fs-6" th:text="${agente.tipo.descricao}"></span>
+            </h1>
+            <dl class="row mb-0">
+                <dt class="col-sm-3">CNPJ</dt><dd class="col-sm-9" th:text="${agente.cnpj}"></dd>
+                <dt class="col-sm-3">Telefone</dt><dd class="col-sm-9" th:text="${agente.telefone}"></dd>
+                <dt class="col-sm-3">Endereço</dt><dd class="col-sm-9" th:text="${agente.endereco}"></dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2" th:if="${podeEditar}">
+        <a class="btn btn-primary" th:href="@{/agentes/{id}/editar(id=${agente.id})}">Editar</a>
+        <form th:action="@{/agentes/{id}/excluir(id=${agente.id})}" method="post"
+              onsubmit="return confirm('Excluir sua conta? Esta ação não pode ser desfeita.');">
+            <button class="btn btn-outline-danger" type="submit">Excluir minha conta</button>
+        </form>
+    </div>
+    <a th:unless="${podeEditar}" class="btn btn-secondary" th:href="@{/agentes}">Voltar</a>
+</main>
+</body>
+</html>

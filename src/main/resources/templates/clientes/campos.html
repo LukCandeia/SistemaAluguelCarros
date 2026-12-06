@@ -27,43 +27,7 @@
             </div>
         </div></div>
 
-        <div class="card mb-3"><div class="card-body row g-3">
-            <h2 class="h6">Endereço</h2>
-            <div class="col-md-6">
-                <label class="form-label" for="endereco.logradouro">Logradouro</label>
-                <input class="form-control" th:field="*{__${p}__endereco.logradouro}" th:errorclass="is-invalid">
-                <div class="invalid-feedback" th:errors="*{__${p}__endereco.logradouro}"></div>
-            </div>
-            <div class="col-md-2">
-                <label class="form-label" for="endereco.numero">Número</label>
-                <input class="form-control" th:field="*{__${p}__endereco.numero}" th:errorclass="is-invalid">
-                <div class="invalid-feedback" th:errors="*{__${p}__endereco.numero}"></div>
-            </div>
-            <div class="col-md-4">
-                <label class="form-label" for="endereco.complemento">Complemento</label>
-                <input class="form-control" th:field="*{__${p}__endereco.complemento}">
-            </div>
-            <div class="col-md-4">
-                <label class="form-label" for="endereco.bairro">Bairro</label>
-                <input class="form-control" th:field="*{__${p}__endereco.bairro}" th:errorclass="is-invalid">
-                <div class="invalid-feedback" th:errors="*{__${p}__endereco.bairro}"></div>
-            </div>
-            <div class="col-md-4">
-                <label class="form-label" for="endereco.cidade">Cidade</label>
-                <input class="form-control" th:field="*{__${p}__endereco.cidade}" th:errorclass="is-invalid">
-                <div class="invalid-feedback" th:errors="*{__${p}__endereco.cidade}"></div>
-            </div>
-            <div class="col-md-1">
-                <label class="form-label" for="endereco.uf">UF</label>
-                <input class="form-control" th:field="*{__${p}__endereco.uf}" th:errorclass="is-invalid" maxlength="2">
-                <div class="invalid-feedback" th:errors="*{__${p}__endereco.uf}"></div>
-            </div>
-            <div class="col-md-3">
-                <label class="form-label" for="endereco.cep">CEP</label>
-                <input class="form-control" th:field="*{__${p}__endereco.cep}" th:errorclass="is-invalid" placeholder="00000-000">
-                <div class="invalid-feedback" th:errors="*{__${p}__endereco.cep}"></div>
-            </div>
-        </div></div>
+        <th:block th:replace="~{fragments/endereco :: endereco(${p})}"></th:block>
 
         <div class="card mb-3"><div class="card-body">
             <h2 class="h6">Vínculos empregatícios <small class="text-muted">(até [[${maxEmpregos}]], opcional)</small></h2>

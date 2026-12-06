@@ -10,6 +10,7 @@
         <div th:if="${usuarioLogado == null}">
             <a class="btn btn-primary" th:href="@{/login}">Entrar</a>
             <a class="btn btn-outline-primary" th:href="@{/cadastro/cliente}">Cadastrar-se como cliente</a>
+            <a class="btn btn-outline-secondary" th:href="@{/cadastro/agente}">Cadastrar-se como agente</a>
         </div>
         <p th:if="${usuarioLogado != null}" class="mb-0">
             Conectado como <strong th:text="${usuarioLogado.username}"></strong>

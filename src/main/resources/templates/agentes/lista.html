@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agentes')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <h1 class="h3 mb-3">Agentes</h1>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <p th:if="${#lists.isEmpty(agentes)}" class="text-muted">Nenhum agente cadastrado.</p>
+
+    <table th:unless="${#lists.isEmpty(agentes)}" class="table table-hover bg-white">
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Tipo</th>
+            <th>CNPJ</th>
+            <th>Cidade</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="a : ${agentes}">
+            <td th:text="${a.nome}"></td>
+            <td th:text="${a.tipo.descricao}"></td>
+            <td th:text="${a.cnpj}"></td>
+            <td th:text="${a.endereco.cidade + '/' + a.endereco.uf}"></td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-secondary" th:href="@{/agentes/{id}(id=${a.id})}">Ver</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

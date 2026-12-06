@@ -85,7 +85,7 @@ public class ClienteService {
     }
 
     private void prepararEValidar(Cliente cliente) {
-        cliente.setCpf(somenteDigitos(cliente.getCpf()));
+        cliente.setCpf(Documentos.somenteDigitos(cliente.getCpf()));
         List<Emprego> empregos = cliente.getEmpregos().stream()
                 .filter(e -> e != null && !e.isVazio())
                 .toList();
@@ -102,9 +102,5 @@ public class ClienteService {
             }
         }
         cliente.setEmpregos(new ArrayList<>(empregos));
-    }
-
-    private static String somenteDigitos(String valor) {
-        return valor == null ? null : valor.replaceAll("\\D", "");
     }
 }
