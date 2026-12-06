@@ -1,4 +1,4 @@
-# 🚗 Sistema Web de Aluguel de Automóveis
+# Sistema Web de Aluguel de Automóveis
 
 > [!NOTE]
 > Sistema web para gestão de pedidos de aluguel de automóveis, com cadastro de clientes, agentes (empresas e bancos) e automóveis, além da avaliação financeira dos pedidos e da concessão de contratos de crédito.
@@ -16,7 +16,7 @@
 
 ---
 
-## 🚧 Status do Projeto
+## Status do Projeto
 
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
 ![Sprint](https://img.shields.io/badge/sprint-2%20%E2%80%94%20primeiro%20incremento-blue)
@@ -26,41 +26,41 @@
 
 | Sprint | Entregas | Situação |
 |---|---|---|---|
-| 1 — Modelagem | Casos de uso, histórias de usuário, diagrama de classes, diagrama de pacotes | ✅ Concluída |
-| 2 — Primeiro incremento | Diagramas revisados, diagrama de componentes, estrutura MVC, CRUD de clientes | ✅ Concluída |
-| 3 — Protótipo funcional | Pedidos, avaliação financeira, automóveis, agentes, contrato de crédito | ⏳ A fazer |
+| 1 — Modelagem | Casos de uso, histórias de usuário, diagrama de classes, diagrama de pacotes | Concluída |
+| 2 — Primeiro incremento | Diagramas revisados, diagrama de componentes, estrutura MVC, CRUD de clientes | Concluída |
+| 3 — Protótipo funcional | Pedidos, avaliação financeira, automóveis, agentes, contrato de crédito | A fazer |
 
 ---
 
-## 📚 Índice
+## Índice
 
-- [Links Úteis](#-links-úteis)
-- [Sobre o Projeto](#-sobre-o-projeto)
-- [Funcionalidades Principais](#-funcionalidades-principais)
-- [Tecnologias Utilizadas](#-tecnologias-utilizadas)
-- [Arquitetura](#-arquitetura)
-- [Modelagem UML](#-modelagem-uml)
-- [Regras de Negócio](#-regras-de-negócio)
-- [Instalação e Execução](#-instalação-e-execução)
-- [Estrutura de Pastas](#-estrutura-de-pastas)
-- [Demonstração](#-demonstração)
-- [Testes](#-testes)
-- [Funcionalidades Implementadas e Pendências](#-funcionalidades-implementadas-e-pendências)
-- [Documentações Utilizadas](#-documentações-utilizadas)
-- [Autores](#-autores)
-- [Licença](#-licença)
-
----
-
-## 🔗 Links Úteis
-
-- 📄 [Planejamento do projeto](docs/planejamento.md)
-- 📝 [Histórias de usuário](docs/historias-de-usuario.md)
-- 📐 [Diagramas UML](docs/uml)
+- [Links Úteis](#links-úteis)
+- [Sobre o Projeto](#sobre-o-projeto)
+- [Funcionalidades Principais](#funcionalidades-principais)
+- [Tecnologias Utilizadas](#tecnologias-utilizadas)
+- [Arquitetura](#arquitetura)
+- [Modelagem UML](#modelagem-uml)
+- [Regras de Negócio](#regras-de-negócio)
+- [Instalação e Execução](#instalação-e-execução)
+- [Estrutura de Pastas](#estrutura-de-pastas)
+- [Demonstração](#demonstração)
+- [Testes](#testes)
+- [Funcionalidades Implementadas e Pendências](#funcionalidades-implementadas-e-pendências)
+- [Documentações Utilizadas](#documentações-utilizadas)
+- [Autores](#autores)
+- [Licença](#licença)
 
 ---
 
-## 📝 Sobre o Projeto
+## Links Úteis
+
+- [Planejamento do projeto](docs/planejamento.md)
+- [Histórias de usuário](docs/historias-de-usuario.md)
+- [Diagramas UML](docs/uml)
+
+---
+
+## Sobre o Projeto
 
 O sistema apoia a gestão de pedidos de aluguel de automóveis. Clientes se cadastram,
 solicitam o aluguel de veículos e acompanham o status dos pedidos. Agentes, que
@@ -99,20 +99,20 @@ Transições permitidas: `EM_ANALISE → APROVADO | REPROVADO | CANCELADO` e
 
 ---
 
-## ✨ Funcionalidades Principais
+## Funcionalidades Principais
 
-- 🔐 Cadastro e autenticação com perfis Cliente e Agente
-- 👤 CRUD de clientes, com até 3 vínculos empregatícios e rendimentos
-- 🏦 Cadastro de agentes do tipo Empresa ou Banco
-- 🚙 CRUD de automóveis, com proprietário cliente, empresa ou banco
-- 📋 Criação, edição, cancelamento e consulta de pedidos de aluguel
-- 🕓 Histórico de status dos pedidos
-- 💰 Avaliação financeira de pedidos por agentes
-- 📑 Contrato de crédito concedido por bancos
+- Cadastro e autenticação com perfis Cliente e Agente
+- CRUD de clientes, com até 3 vínculos empregatícios e rendimentos
+- Cadastro de agentes do tipo Empresa ou Banco
+- CRUD de automóveis, com proprietário cliente, empresa ou banco
+- Criação, edição, cancelamento e consulta de pedidos de aluguel
+- Histórico de status dos pedidos
+- Avaliação financeira de pedidos por agentes
+- Contrato de crédito concedido por bancos
 
 ---
 
-## 🛠 Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 ### Front-end
 
@@ -144,7 +144,7 @@ Transições permitidas: `EM_ANALISE → APROVADO | REPROVADO | CANCELADO` e
 
 ---
 
-## 🏗 Arquitetura
+## Arquitetura
 
 O sistema segue a arquitetura **MVC** organizada em camadas:
 
@@ -174,7 +174,7 @@ View (Thymeleaf) → Controller → Service → Repository → MongoDB
 
 ---
 
-## 📐 Modelagem UML
+## Modelagem UML
 
 Os diagramas são escritos em PlantUML e versionados por sprint, preservando a evolução
 do modelo.
@@ -192,7 +192,7 @@ As histórias de usuário estão em [docs/historias-de-usuario.md](docs/historia
 
 ---
 
-## 📏 Regras de Negócio
+## Regras de Negócio
 
 1. Apenas usuários cadastrados e autenticados utilizam o sistema.
 2. Um cliente cria, edita, consulta e cancela apenas os próprios pedidos.
@@ -211,7 +211,7 @@ As histórias de usuário estão em [docs/historias-de-usuario.md](docs/historia
 
 ---
 
-## 🔧 Instalação e Execução
+## Instalação e Execução
 
 ### Pré-requisitos
 
@@ -255,7 +255,7 @@ A aplicação ficará disponível em **http://localhost:8080**.
 
 ---
 
-## 📂 Estrutura de Pastas
+## Estrutura de Pastas
 
 ```
 .
@@ -283,13 +283,13 @@ A aplicação ficará disponível em **http://localhost:8080**.
 
 ---
 
-## 🎥 Demonstração
+## Demonstração
 
 > A definir na Sprint 3, com capturas de tela do protótipo funcional.
 
 ---
 
-## 🧪 Testes
+## Testes
 
 Testes unitários das regras de negócio com **JUnit 5** e **Mockito**:
 
@@ -299,23 +299,23 @@ Testes unitários das regras de negócio com **JUnit 5** e **Mockito**:
 
 ---
 
-## ✅ Funcionalidades Implementadas e Pendências
+## Funcionalidades Implementadas e Pendências
 
 | Funcionalidade | Situação |
 |---|---|---|
-| Modelagem UML da Sprint 1 | ✅ Concluída |
-| Histórias de usuário | ✅ Concluída |
-| CRUD de clientes | ✅ Concluída |
-| Autenticação e perfis | ⏳ Pendente |
-| CRUD de agentes | ⏳ Pendente |
-| CRUD de automóveis | ⏳ Pendente |
-| Pedidos de aluguel | ⏳ Pendente |
-| Avaliação financeira | ⏳ Pendente |
-| Contrato de crédito | ⏳ Pendente |
+| Modelagem UML da Sprint 1 | Concluída |
+| Histórias de usuário | Concluída |
+| CRUD de clientes | Concluída |
+| Autenticação e perfis | Pendente |
+| CRUD de agentes | Pendente |
+| CRUD de automóveis | Pendente |
+| Pedidos de aluguel | Pendente |
+| Avaliação financeira | Pendente |
+| Contrato de crédito | Pendente |
 
 ---
 
-## 🔗 Documentações Utilizadas
+## Documentações Utilizadas
 
 - [Spring Boot](https://docs.spring.io/spring-boot/)
 - [Spring Data MongoDB](https://docs.spring.io/spring-data/mongodb/reference/)
@@ -326,7 +326,7 @@ Testes unitários das regras de negócio com **JUnit 5** e **Mockito**:
 
 ---
 
-## 👥 Autores
+## Autores
 
 | Nome | GitHub | LinkedIn | E-mail |
 |---|---|---|---|---|
@@ -334,6 +334,6 @@ Testes unitários das regras de negócio com **JUnit 5** e **Mockito**:
 
 ---
 
-## 📄 Licença
+## Licença
 
 Projeto desenvolvido para fins acadêmicos.
