@@ -12,7 +12,9 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 public class UsuarioLogadoAdvice {
 
     @ModelAttribute("usuarioLogado")
-    public UsuarioAutenticado usuarioLogado(@AuthenticationPrincipal UsuarioAutenticado usuario) {
+    public UsuarioAutenticado usuarioLogado(
+        @AuthenticationPrincipal UsuarioAutenticado usuario
+    ) {
         return usuario;
     }
 }

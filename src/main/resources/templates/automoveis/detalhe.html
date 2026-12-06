@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Automóvel')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <div class="card mb-4">
+        <div class="card-body">
+            <h1 class="h4 card-title" th:text="${automovel.descricao}"></h1>
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Placa</dt><dd class="col-sm-9" th:text="${automovel.placa}"></dd>
+                <dt class="col-sm-3">Matrícula</dt><dd class="col-sm-9" th:text="${automovel.matricula}"></dd>
+                <dt class="col-sm-3">Diária</dt>
+                <dd class="col-sm-9" th:text="${'R$ ' + #numbers.formatDecimal(automovel.valorDiaria, 1, 'POINT', 2, 'COMMA')}"></dd>
+                <dt class="col-sm-3">Proprietário</dt>
+                <dd class="col-sm-9" th:text="${automovel.proprietario.nome + ' (' + automovel.proprietario.tipo.descricao + ')'}"></dd>
+                <dt class="col-sm-3">Situação</dt>
+                <dd class="col-sm-9" th:text="${automovel.disponivelParaAluguel} ? 'Disponível para aluguel' : 'Fora do catálogo'"></dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2" th:if="${ehProprietario}">
+        <a class="btn btn-primary" th:href="@{/automoveis/{id}/editar(id=${automovel.id})}">Editar</a>
+        <form th:action="@{/automoveis/{id}/disponibilidade(id=${automovel.id})}" method="post">
+            <button class="btn btn-outline-secondary" type="submit"
+                    th:text="${automovel.disponivelParaAluguel} ? 'Retirar do catálogo' : 'Disponibilizar no catálogo'"></button>
+        </form>
+        <form th:action="@{/automoveis/{id}/excluir(id=${automovel.id})}" method="post"
+              onsubmit="return confirm('Excluir este automóvel?');">
+            <button class="btn btn-outline-danger" type="submit">Excluir</button>
+        </form>
+        <a class="btn btn-secondary" th:href="@{/automoveis/meus}">Voltar</a>
+    </div>
+    <a th:unless="${ehProprietario}" class="btn btn-secondary" th:href="@{/automoveis}">Voltar ao catálogo</a>
+</main>
+</body>
+</html>

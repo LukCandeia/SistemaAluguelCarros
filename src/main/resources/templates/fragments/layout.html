@@ -12,6 +12,10 @@
     <div class="container">
         <a class="navbar-brand" th:href="@{/}">AlugaCar</a>
         <div class="navbar-nav me-auto">
+            <th:block th:if="${usuarioLogado != null}">
+                <a class="nav-link" th:href="@{/automoveis}">Catálogo</a>
+                <a class="nav-link" th:href="@{/automoveis/meus}">Meus automóveis</a>
+            </th:block>
             <th:block th:if="${usuarioLogado != null and usuarioLogado.agente}">
                 <a class="nav-link" th:href="@{/clientes}">Clientes</a>
                 <a class="nav-link" th:href="@{/agentes}">Agentes</a>

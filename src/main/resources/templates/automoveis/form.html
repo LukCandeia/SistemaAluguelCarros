@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${automovel.id == null ? 'Novo automóvel' : 'Editar automóvel'})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container mb-5">
+    <h1 class="h3 mb-3" th:text="${automovel.id == null ? 'Novo automóvel' : 'Editar automóvel'}"></h1>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <form th:object="${automovel}" method="post"
+          th:action="${automovel.id == null} ? @{/automoveis} : @{/automoveis/{id}(id=${automovel.id})}">
+        <div class="card mb-3"><div class="card-body row g-3">
+            <div class="col-md-4">
+                <label class="form-label" for="marca">Marca</label>
+                <input class="form-control" th:field="*{marca}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{marca}"></div>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label" for="modelo">Modelo</label>
+                <input class="form-control" th:field="*{modelo}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{modelo}"></div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="ano">Ano</label>
+                <input class="form-control" type="number" th:field="*{ano}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{ano}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="placa">Placa</label>
+                <input class="form-control" th:field="*{placa}" th:errorclass="is-invalid" placeholder="ABC1D23">
+                <div class="invalid-feedback" th:errors="*{placa}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="matricula">Matrícula / RENAVAM</label>
+                <input class="form-control" th:field="*{matricula}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{matricula}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="valorDiaria">Valor da diária (R$)</label>
+                <input class="form-control" type="number" step="0.01" min="0.01" th:field="*{valorDiaria}"
+                       th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{valorDiaria}"></div>
+            </div>
+        </div></div>
+
+        <button class="btn btn-primary" type="submit">Salvar</button>
+        <a class="btn btn-secondary"
+           th:href="${automovel.id == null} ? @{/automoveis/meus} : @{/automoveis/{id}(id=${automovel.id})}">Cancelar</a>
+    </form>
+</main>
+</body>
+</html>
