@@ -12,6 +12,10 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Cliente do sistema: solicita aluguéis e pode anunciar os próprios automóveis.
+ * Os vínculos empregatícios são usados pelos agentes na análise financeira.
+ */
 @Document(collection = "clientes")
 public class Cliente {
 
@@ -19,6 +23,10 @@ public class Cliente {
 
     @Id
     private String id;
+
+    /** Conta de acesso associada; definida no cadastro e nunca alterada pelo formulário. */
+    @Indexed(unique = true, sparse = true)
+    private String usuarioId;
 
     @NotBlank(message = "Informe o nome")
     private String nome;
@@ -40,6 +48,7 @@ public class Cliente {
 
     private List<Emprego> empregos = new ArrayList<>();
 
+    /** Soma dos rendimentos de todos os vínculos empregatícios. */
     public BigDecimal rendaTotal() {
         return empregos.stream()
                 .map(Emprego::getRendimento)
@@ -49,6 +58,8 @@ public class Cliente {
 
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
+    public String getUsuarioId() { return usuarioId; }
+    public void setUsuarioId(String usuarioId) { this.usuarioId = usuarioId; }
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
     public String getCpf() { return cpf; }

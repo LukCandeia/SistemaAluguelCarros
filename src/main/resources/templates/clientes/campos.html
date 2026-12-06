@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/* Campos do cliente, reutilizados na edição (p = '') e no autocadastro (p = 'cliente.'). */-->
+<th:block th:fragment="campos(p)">
+        <div class="card mb-3"><div class="card-body row g-3">
+            <h2 class="h6">Dados pessoais</h2>
+            <div class="col-md-6">
+                <label class="form-label" for="nome">Nome</label>
+                <input class="form-control" th:field="*{__${p}__nome}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{__${p}__nome}"></div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="cpf">CPF</label>
+                <input class="form-control" th:field="*{__${p}__cpf}" th:errorclass="is-invalid" placeholder="000.000.000-00">
+                <div class="invalid-feedback" th:errors="*{__${p}__cpf}"></div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="rg">RG</label>
+                <input class="form-control" th:field="*{__${p}__rg}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{__${p}__rg}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="profissao">Profissão</label>
+                <input class="form-control" th:field="*{__${p}__profissao}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{__${p}__profissao}"></div>
+            </div>
+        </div></div>
+
+        <div class="card mb-3"><div class="card-body row g-3">
+            <h2 class="h6">Endereço</h2>
+            <div class="col-md-6">
+                <label class="form-label" for="endereco.logradouro">Logradouro</label>
+                <input class="form-control" th:field="*{__${p}__endereco.logradouro}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{__${p}__endereco.logradouro}"></div>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="endereco.numero">Número</label>
+                <input class="form-control" th:field="*{__${p}__endereco.numero}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{__${p}__endereco.numero}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="endereco.complemento">Complemento</label>
+                <input class="form-control" th:field="*{__${p}__endereco.complemento}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="endereco.bairro">Bairro</label>
+                <input class="form-control" th:field="*{__${p}__endereco.bairro}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{__${p}__endereco.bairro}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="endereco.cidade">Cidade</label>
+                <input class="form-control" th:field="*{__${p}__endereco.cidade}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{__${p}__endereco.cidade}"></div>
+            </div>
+            <div class="col-md-1">
+                <label class="form-label" for="endereco.uf">UF</label>
+                <input class="form-control" th:field="*{__${p}__endereco.uf}" th:errorclass="is-invalid" maxlength="2">
+                <div class="invalid-feedback" th:errors="*{__${p}__endereco.uf}"></div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="endereco.cep">CEP</label>
+                <input class="form-control" th:field="*{__${p}__endereco.cep}" th:errorclass="is-invalid" placeholder="00000-000">
+                <div class="invalid-feedback" th:errors="*{__${p}__endereco.cep}"></div>
+            </div>
+        </div></div>
+
+        <div class="card mb-3"><div class="card-body">
+            <h2 class="h6">Vínculos empregatícios <small class="text-muted">(até [[${maxEmpregos}]], opcional)</small></h2>
+            <div class="row g-2 mb-2" th:each="e, it : *{__${p}__empregos}">
+                <div class="col-md-8">
+                    <input class="form-control" th:field="*{__${p}__empregos[__${it.index}__].entidadeEmpregadora}"
+                           placeholder="Entidade empregadora">
+                </div>
+                <div class="col-md-4">
+                    <input class="form-control" type="number" step="0.01" min="0.01"
+                           th:field="*{__${p}__empregos[__${it.index}__].rendimento}" placeholder="Rendimento (R$)">
+                </div>
+            </div>
+        </div></div>
+
+</th:block>
+</body>
+</html>

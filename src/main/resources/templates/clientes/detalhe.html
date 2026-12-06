@@ -28,14 +28,14 @@
         </li>
     </ul>
 
-    <div class="d-flex gap-2">
+    <div class="d-flex gap-2" th:if="${podeEditar}">
         <a class="btn btn-primary" th:href="@{/clientes/{id}/editar(id=${cliente.id})}">Editar</a>
         <form th:action="@{/clientes/{id}/excluir(id=${cliente.id})}" method="post"
-              onsubmit="return confirm('Excluir este cliente?');">
-            <button class="btn btn-outline-danger" type="submit">Excluir</button>
+              onsubmit="return confirm('Excluir sua conta? Esta ação não pode ser desfeita.');">
+            <button class="btn btn-outline-danger" type="submit">Excluir minha conta</button>
         </form>
-        <a class="btn btn-secondary" th:href="@{/clientes}">Voltar</a>
     </div>
+    <a th:unless="${podeEditar}" class="btn btn-secondary" th:href="@{/clientes}">Voltar</a>
 </main>
 </body>
 </html>

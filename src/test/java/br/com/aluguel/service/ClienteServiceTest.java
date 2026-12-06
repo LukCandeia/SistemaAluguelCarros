@@ -4,6 +4,8 @@ import br.com.aluguel.exception.RecursoNaoEncontradoException;
 import br.com.aluguel.exception.RegraNegocioException;
 import br.com.aluguel.model.Cliente;
 import br.com.aluguel.model.Emprego;
+import br.com.aluguel.model.Perfil;
+import br.com.aluguel.model.Usuario;
 import br.com.aluguel.repository.ClienteRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -30,6 +32,9 @@ class ClienteServiceTest {
     @Mock
     private ClienteRepository repository;
 
+    @Mock
+    private UsuarioService usuarioService;
+
     @InjectMocks
     private ClienteService service;
 
@@ -50,11 +55,15 @@ class ClienteServiceTest {
                 new Emprego("Empresa A", new BigDecimal("3000")),
                 new Emprego(),
                 new Emprego("", null))));
+        Usuario usuario = new Usuario("maria@email.com", "hash", Perfil.CLIENTE);
+        usuario.setId("u1");
         when(repository.existsByCpf("52998224725")).thenReturn(false);
+        when(usuarioService.criar("maria@email.com", "senha123", Perfil.CLIENTE)).thenReturn(usuario);
         when(repository.save(any(Cliente.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        Cliente salvo = service.cadastrar(cliente);
+        Cliente salvo = service.cadastrar(cliente, "maria@email.com", "senha123");
 
+        assertThat(salvo.getUsuarioId()).isEqualTo("u1");
         assertThat(salvo.getCpf()).isEqualTo("52998224725");
         assertThat(salvo.getEmpregos()).hasSize(1);
         assertThat(salvo.rendaTotal()).isEqualByComparingTo("3000");
@@ -68,7 +77,7 @@ class ClienteServiceTest {
                 new Emprego("C", BigDecimal.ONE),
                 new Emprego("D", BigDecimal.ONE))));
 
-        assertThatThrownBy(() -> service.cadastrar(cliente))
+        assertThatThrownBy(() -> service.cadastrar(cliente, "maria@email.com", "senha123"))
                 .isInstanceOf(RegraNegocioException.class)
                 .hasMessageContaining("no máximo 3");
         verify(repository, never()).save(any());
@@ -78,7 +87,7 @@ class ClienteServiceTest {
     void rejeitaRendimentoNaoPositivo() {
         cliente.setEmpregos(new ArrayList<>(List.of(new Emprego("A", BigDecimal.ZERO))));
 
-        assertThatThrownBy(() -> service.cadastrar(cliente))
+        assertThatThrownBy(() -> service.cadastrar(cliente, "maria@email.com", "senha123"))
                 .isInstanceOf(RegraNegocioException.class);
     }
 
@@ -86,7 +95,7 @@ class ClienteServiceTest {
     void rejeitaRendimentoSemEntidade() {
         cliente.setEmpregos(new ArrayList<>(List.of(new Emprego(" ", BigDecimal.TEN))));
 
-        assertThatThrownBy(() -> service.cadastrar(cliente))
+        assertThatThrownBy(() -> service.cadastrar(cliente, "maria@email.com", "senha123"))
                 .isInstanceOf(RegraNegocioException.class);
     }
 
@@ -94,9 +103,46 @@ class ClienteServiceTest {
     void rejeitaCpfDuplicadoNoCadastro() {
         when(repository.existsByCpf("52998224725")).thenReturn(true);
 
-        assertThatThrownBy(() -> service.cadastrar(cliente))
+        assertThatThrownBy(() -> service.cadastrar(cliente, "maria@email.com", "senha123"))
                 .isInstanceOf(RegraNegocioException.class)
                 .hasMessageContaining("CPF");
+        verify(usuarioService, never()).criar(any(), any(), any());
+    }
+
+    @Test
+    void naoCriaUsuarioQuandoEmailJaExiste() {
+        when(repository.existsByCpf("52998224725")).thenReturn(false);
+        org.mockito.Mockito.doThrow(new RegraNegocioException("Já existe uma conta com este e-mail"))
+                .when(usuarioService).validarEmailDisponivel("maria@email.com");
+
+        assertThatThrownBy(() -> service.cadastrar(cliente, "maria@email.com", "senha123"))
+                .isInstanceOf(RegraNegocioException.class);
+        verify(usuarioService, never()).criar(any(), any(), any());
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void atualizacaoPreservaContaDeAcesso() {
+        Cliente atual = new Cliente();
+        atual.setUsuarioId("u1");
+        cliente.setUsuarioId("outro");
+        when(repository.findById("1")).thenReturn(Optional.of(atual));
+        when(repository.existsByCpfAndIdNot("52998224725", "1")).thenReturn(false);
+        when(repository.save(any(Cliente.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        assertThat(service.atualizar("1", cliente).getUsuarioId()).isEqualTo("u1");
+    }
+
+    @Test
+    void exclusaoRemoveTambemOUsuario() {
+        Cliente atual = new Cliente();
+        atual.setUsuarioId("u1");
+        when(repository.findById("1")).thenReturn(Optional.of(atual));
+
+        service.excluir("1");
+
+        verify(repository).delete(atual);
+        verify(usuarioService).excluir("u1");
     }
 
     @Test

@@ -1,93 +1,19 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head(${cliente.id == null ? 'Novo cliente' : 'Editar cliente'})}"></head>
+<head th:replace="~{fragments/layout :: head('Editar cadastro')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <main class="container mb-5">
-    <h1 class="h3 mb-3" th:text="${cliente.id == null ? 'Novo cliente' : 'Editar cliente'}"></h1>
+    <h1 class="h3 mb-3">Editar cadastro</h1>
     <div th:replace="~{fragments/layout :: mensagens}"></div>
 
     <form th:object="${cliente}" method="post"
-          th:action="${cliente.id == null} ? @{/clientes} : @{/clientes/{id}(id=${cliente.id})}">
+          th:action="@{/clientes/{id}(id=${cliente.id})}">
 
-        <div class="card mb-3"><div class="card-body row g-3">
-            <h2 class="h6">Dados pessoais</h2>
-            <div class="col-md-6">
-                <label class="form-label" for="nome">Nome</label>
-                <input class="form-control" th:field="*{nome}" th:errorclass="is-invalid">
-                <div class="invalid-feedback" th:errors="*{nome}"></div>
-            </div>
-            <div class="col-md-3">
-                <label class="form-label" for="cpf">CPF</label>
-                <input class="form-control" th:field="*{cpf}" th:errorclass="is-invalid" placeholder="000.000.000-00">
-                <div class="invalid-feedback" th:errors="*{cpf}"></div>
-            </div>
-            <div class="col-md-3">
-                <label class="form-label" for="rg">RG</label>
-                <input class="form-control" th:field="*{rg}" th:errorclass="is-invalid">
-                <div class="invalid-feedback" th:errors="*{rg}"></div>
-            </div>
-            <div class="col-md-6">
-                <label class="form-label" for="profissao">Profissão</label>
-                <input class="form-control" th:field="*{profissao}" th:errorclass="is-invalid">
-                <div class="invalid-feedback" th:errors="*{profissao}"></div>
-            </div>
-        </div></div>
-
-        <div class="card mb-3"><div class="card-body row g-3">
-            <h2 class="h6">Endereço</h2>
-            <div class="col-md-6">
-                <label class="form-label" for="endereco.logradouro">Logradouro</label>
-                <input class="form-control" th:field="*{endereco.logradouro}" th:errorclass="is-invalid">
-                <div class="invalid-feedback" th:errors="*{endereco.logradouro}"></div>
-            </div>
-            <div class="col-md-2">
-                <label class="form-label" for="endereco.numero">Número</label>
-                <input class="form-control" th:field="*{endereco.numero}" th:errorclass="is-invalid">
-                <div class="invalid-feedback" th:errors="*{endereco.numero}"></div>
-            </div>
-            <div class="col-md-4">
-                <label class="form-label" for="endereco.complemento">Complemento</label>
-                <input class="form-control" th:field="*{endereco.complemento}">
-            </div>
-            <div class="col-md-4">
-                <label class="form-label" for="endereco.bairro">Bairro</label>
-                <input class="form-control" th:field="*{endereco.bairro}" th:errorclass="is-invalid">
-                <div class="invalid-feedback" th:errors="*{endereco.bairro}"></div>
-            </div>
-            <div class="col-md-4">
-                <label class="form-label" for="endereco.cidade">Cidade</label>
-                <input class="form-control" th:field="*{endereco.cidade}" th:errorclass="is-invalid">
-                <div class="invalid-feedback" th:errors="*{endereco.cidade}"></div>
-            </div>
-            <div class="col-md-1">
-                <label class="form-label" for="endereco.uf">UF</label>
-                <input class="form-control" th:field="*{endereco.uf}" th:errorclass="is-invalid" maxlength="2">
-                <div class="invalid-feedback" th:errors="*{endereco.uf}"></div>
-            </div>
-            <div class="col-md-3">
-                <label class="form-label" for="endereco.cep">CEP</label>
-                <input class="form-control" th:field="*{endereco.cep}" th:errorclass="is-invalid" placeholder="00000-000">
-                <div class="invalid-feedback" th:errors="*{endereco.cep}"></div>
-            </div>
-        </div></div>
-
-        <div class="card mb-3"><div class="card-body">
-            <h2 class="h6">Vínculos empregatícios <small class="text-muted">(até [[${maxEmpregos}]], opcional)</small></h2>
-            <div class="row g-2 mb-2" th:each="e, it : *{empregos}">
-                <div class="col-md-8">
-                    <input class="form-control" th:field="*{empregos[__${it.index}__].entidadeEmpregadora}"
-                           placeholder="Entidade empregadora">
-                </div>
-                <div class="col-md-4">
-                    <input class="form-control" type="number" step="0.01" min="0.01"
-                           th:field="*{empregos[__${it.index}__].rendimento}" placeholder="Rendimento (R$)">
-                </div>
-            </div>
-        </div></div>
+        <th:block th:replace="~{clientes/campos :: campos('')}"></th:block>
 
         <button class="btn btn-primary" type="submit">Salvar</button>
-        <a class="btn btn-secondary" th:href="@{/clientes}">Cancelar</a>
+        <a class="btn btn-secondary" th:href="@{/clientes/{id}(id=${cliente.id})}">Cancelar</a>
     </form>
 </main>
 </body>

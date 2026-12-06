@@ -11,8 +11,25 @@
 <nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
     <div class="container">
         <a class="navbar-brand" th:href="@{/}">AlugaCar</a>
-        <div class="navbar-nav">
-            <a class="nav-link" th:href="@{/clientes}">Clientes</a>
+        <div class="navbar-nav me-auto">
+            <th:block th:if="${usuarioLogado != null and usuarioLogado.agente}">
+                <a class="nav-link" th:href="@{/clientes}">Clientes</a>
+            </th:block>
+            <th:block th:if="${usuarioLogado != null and usuarioLogado.cliente}">
+                <a class="nav-link" th:href="@{/clientes/meu}">Meu cadastro</a>
+            </th:block>
+        </div>
+        <div class="navbar-nav align-items-center">
+            <th:block th:if="${usuarioLogado == null}">
+                <a class="nav-link" th:href="@{/login}">Entrar</a>
+                <a class="nav-link" th:href="@{/cadastro/cliente}">Cadastrar</a>
+            </th:block>
+            <th:block th:if="${usuarioLogado != null}">
+                <span class="navbar-text me-3" th:text="${usuarioLogado.username}"></span>
+                <form th:action="@{/logout}" method="post" class="d-inline">
+                    <button class="btn btn-sm btn-outline-light" type="submit">Sair</button>
+                </form>
+            </th:block>
         </div>
     </div>
 </nav>

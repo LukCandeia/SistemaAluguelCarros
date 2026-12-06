@@ -125,6 +125,7 @@ Transições permitidas: `EM_ANALISE → APROVADO | REPROVADO | CANCELADO` e
 - **Spring Boot 4** (Spring Web MVC)
 - **Spring Security** (autenticação por formulário e BCrypt)
 - **Spring Data MongoDB**
+- **Spring Security** (login, perfis e CSRF)
 - **Bean Validation / Hibernate Validator**
 - **Maven** (com Maven Wrapper)
 - **Docker Compose** (opcional, para o MongoDB)
@@ -306,7 +307,7 @@ Testes unitários das regras de negócio com **JUnit 5** e **Mockito**:
 | Modelagem UML da Sprint 1 | Concluída |
 | Histórias de usuário | Concluída |
 | CRUD de clientes | Concluída |
-| Autenticação e perfis | Pendente |
+| Autenticação e perfis | Concluída |
 | CRUD de agentes | Pendente |
 | CRUD de automóveis | Pendente |
 | Pedidos de aluguel | Pendente |

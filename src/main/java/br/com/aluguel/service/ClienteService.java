@@ -4,19 +4,34 @@ import br.com.aluguel.exception.RecursoNaoEncontradoException;
 import br.com.aluguel.exception.RegraNegocioException;
 import br.com.aluguel.model.Cliente;
 import br.com.aluguel.model.Emprego;
+import br.com.aluguel.model.Perfil;
+import br.com.aluguel.model.Usuario;
 import br.com.aluguel.repository.ClienteRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
+/**
+ * Regras de negócio do cadastro de clientes.
+ *
+ * <ul>
+ *   <li>CPF único, armazenado apenas com dígitos;</li>
+ *   <li>no máximo {@value Cliente#MAX_EMPREGOS} vínculos empregatícios;</li>
+ *   <li>cada vínculo exige entidade empregadora e rendimento positivo.</li>
+ * </ul>
+ */
 @Service
 public class ClienteService {
 
     private final ClienteRepository repository;
+    private final UsuarioService usuarioService;
 
-    public ClienteService(ClienteRepository repository) {
+    public ClienteService(ClienteRepository repository, UsuarioService usuarioService) {
         this.repository = repository;
+        this.usuarioService = usuarioService;
     }
 
     public List<Cliente> listar() {
@@ -28,18 +43,31 @@ public class ClienteService {
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Cliente não encontrado"));
     }
 
-    public Cliente cadastrar(Cliente cliente) {
+    public Optional<Cliente> buscarPorUsuario(String usuarioId) {
+        return repository.findByUsuarioId(usuarioId);
+    }
+
+    /**
+     * Cadastra o cliente e cria sua conta de acesso. Todas as validações são feitas
+     * antes de gravar, para não deixar um usuário sem cliente em caso de erro.
+     */
+    public Cliente cadastrar(Cliente cliente, String email, String senha) {
         cliente.setId(null);
         prepararEValidar(cliente);
         if (repository.existsByCpf(cliente.getCpf())) {
             throw new RegraNegocioException("Já existe um cliente com este CPF");
         }
+        usuarioService.validarEmailDisponivel(email);
+
+        Usuario usuario = usuarioService.criar(email, senha, Perfil.CLIENTE);
+        cliente.setUsuarioId(usuario.getId());
         return repository.save(cliente);
     }
 
     public Cliente atualizar(String id, Cliente dados) {
-        buscar(id);
+        Cliente atual = buscar(id);
         dados.setId(id);
+        dados.setUsuarioId(atual.getUsuarioId());
         prepararEValidar(dados);
         if (repository.existsByCpfAndIdNot(dados.getCpf(), id)) {
             throw new RegraNegocioException("Já existe outro cliente com este CPF");
@@ -47,8 +75,13 @@ public class ClienteService {
         return repository.save(dados);
     }
 
+    /** Exclui o cliente e a conta de acesso associada. */
     public void excluir(String id) {
-        repository.delete(buscar(id));
+        Cliente cliente = buscar(id);
+        repository.delete(cliente);
+        if (cliente.getUsuarioId() != null) {
+            usuarioService.excluir(cliente.getUsuarioId());
+        }
     }
 
     private void prepararEValidar(Cliente cliente) {
@@ -68,7 +101,7 @@ public class ClienteService {
                 throw new RegraNegocioException("O rendimento deve ser maior que zero");
             }
         }
-        cliente.setEmpregos(new java.util.ArrayList<>(empregos));
+        cliente.setEmpregos(new ArrayList<>(empregos));
     }
 
     private static String somenteDigitos(String valor) {

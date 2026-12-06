@@ -7,6 +7,14 @@
     <div class="p-5 bg-light rounded-3">
         <h1 class="display-6">Sistema de Aluguel de Automóveis</h1>
         <p class="lead">Gestão de pedidos de aluguel, avaliação financeira e contratos de crédito.</p>
+        <div th:if="${usuarioLogado == null}">
+            <a class="btn btn-primary" th:href="@{/login}">Entrar</a>
+            <a class="btn btn-outline-primary" th:href="@{/cadastro/cliente}">Cadastrar-se como cliente</a>
+        </div>
+        <p th:if="${usuarioLogado != null}" class="mb-0">
+            Conectado como <strong th:text="${usuarioLogado.username}"></strong>
+            (<span th:text="${usuarioLogado.agente} ? 'Agente' : 'Cliente'"></span>).
+        </p>
     </div>
 </main>
 </body>
