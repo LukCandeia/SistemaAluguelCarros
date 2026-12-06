@@ -1,0 +1,11 @@
+[
+  {
+    "label": "PlantUML: gerar arquivo atual",
+    "command": "java -jar C:/tools/plantuml/plantuml.jar -charset UTF-8 -tsvg \"$ZED_FILE\""
+  },
+  {
+    "label": "PlantUML: gerar todos",
+    "command": "java -jar C:/tools/plantuml/plantuml.jar -charset UTF-8 -tsvg docs/uml/**/*.puml",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  }
+]
