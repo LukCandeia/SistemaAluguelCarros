@@ -33,7 +33,11 @@
         </form>
         <a class="btn btn-secondary" th:href="@{/automoveis/meus}">Voltar</a>
     </div>
-    <a th:unless="${ehProprietario}" class="btn btn-secondary" th:href="@{/automoveis}">Voltar ao catálogo</a>
+    <div class="d-flex gap-2" th:unless="${ehProprietario}">
+        <a th:if="${podeAlugar}" class="btn btn-primary"
+           th:href="@{/pedidos/novo(automovelId=${automovel.id})}">Solicitar aluguel</a>
+        <a class="btn btn-secondary" th:href="@{/automoveis}">Voltar ao catálogo</a>
+    </div>
 </main>
 </body>
 </html>

@@ -95,7 +95,12 @@ public class ClienteController {
     public String excluir(@PathVariable String id, @AuthenticationPrincipal UsuarioAutenticado usuario,
                           HttpServletRequest request, RedirectAttributes redirect) throws ServletException {
         exigirDono(service.buscar(id), usuario);
-        service.excluir(id);
+        try {
+            service.excluir(id);
+        } catch (RegraNegocioException e) {
+            redirect.addFlashAttribute("erro", e.getMessage());
+            return "redirect:/clientes/" + id;
+        }
         request.logout();
         redirect.addFlashAttribute("sucesso", "Cadastro excluído");
         return "redirect:/login";

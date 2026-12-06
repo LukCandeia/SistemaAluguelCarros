@@ -4,7 +4,9 @@ import br.com.aluguel.exception.RecursoNaoEncontradoException;
 import br.com.aluguel.exception.RegraNegocioException;
 import br.com.aluguel.model.Automovel;
 import br.com.aluguel.model.Proprietario;
+import br.com.aluguel.model.StatusPedido;
 import br.com.aluguel.repository.AutomovelRepository;
+import br.com.aluguel.repository.PedidoRepository;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
@@ -20,17 +22,20 @@ import java.util.Locale;
  *   <li>o proprietário é sempre o cliente ou a instituição do usuário que cadastrou;</li>
  *   <li>apenas o proprietário altera, exclui ou muda a disponibilidade do veículo;</li>
  *   <li>placa e matrícula são únicas;</li>
- *   <li>o ano não pode ser posterior ao ano seguinte ao atual.</li>
+ *   <li>o ano não pode ser posterior ao ano seguinte ao atual;</li>
+ *   <li>automóvel com pedido ativo não pode ser excluído.</li>
  * </ul>
  */
 @Service
 public class AutomovelService {
 
     private final AutomovelRepository repository;
+    private final PedidoRepository pedidoRepository;
     private final Clock clock;
 
-    public AutomovelService(AutomovelRepository repository, Clock clock) {
+    public AutomovelService(AutomovelRepository repository, PedidoRepository pedidoRepository, Clock clock) {
         this.repository = repository;
+        this.pedidoRepository = pedidoRepository;
         this.clock = clock;
     }
 
@@ -86,7 +91,12 @@ public class AutomovelService {
     }
 
     public void excluir(String id, Proprietario solicitante) {
-        repository.delete(buscarDoProprietario(id, solicitante));
+        Automovel automovel = buscarDoProprietario(id, solicitante);
+        if (pedidoRepository.existsByAutomovelIdAndStatusIn(id, StatusPedido.ATIVOS)) {
+            throw new RegraNegocioException(
+                    "Este automóvel possui pedidos ativos e não pode ser excluído. Retire-o do catálogo.");
+        }
+        repository.delete(automovel);
     }
 
     public Automovel buscarDoProprietario(String id, Proprietario solicitante) {

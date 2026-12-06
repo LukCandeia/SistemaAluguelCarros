@@ -20,6 +20,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/login", "/cadastro/**", "/css/**", "/error", "/acesso-negado").permitAll()
                         .requestMatchers("/clientes", "/agentes").hasRole("AGENTE")
+                        .requestMatchers("/pedidos", "/pedidos/novo", "/pedidos/*/editar",
+                                "/pedidos/*/cancelar", "/pedidos/*/confirmar").hasRole("CLIENTE")
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/login")

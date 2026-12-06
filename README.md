@@ -309,7 +309,7 @@ Testes unitários das regras de negócio com **JUnit 5** e **Mockito**:
 | Autenticação e perfis | Concluída |
 | CRUD de agentes | Concluída |
 | CRUD de automóveis | Concluída |
-| Pedidos de aluguel | Pendente |
+| Pedidos de aluguel | Concluída |
 | Avaliação financeira | Pendente |
 | Contrato de crédito | Pendente |
 

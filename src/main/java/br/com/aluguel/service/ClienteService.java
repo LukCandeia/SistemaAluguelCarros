@@ -5,8 +5,10 @@ import br.com.aluguel.exception.RegraNegocioException;
 import br.com.aluguel.model.Cliente;
 import br.com.aluguel.model.Emprego;
 import br.com.aluguel.model.Perfil;
+import br.com.aluguel.model.StatusPedido;
 import br.com.aluguel.model.Usuario;
 import br.com.aluguel.repository.ClienteRepository;
+import br.com.aluguel.repository.PedidoRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -20,7 +22,8 @@ import java.util.Optional;
  * <ul>
  *   <li>CPF único, armazenado apenas com dígitos;</li>
  *   <li>no máximo {@value Cliente#MAX_EMPREGOS} vínculos empregatícios;</li>
- *   <li>cada vínculo exige entidade empregadora e rendimento positivo.</li>
+ *   <li>cada vínculo exige entidade empregadora e rendimento positivo;</li>
+ *   <li>cliente com pedidos ativos não pode excluir o cadastro.</li>
  * </ul>
  */
 @Service
@@ -28,10 +31,13 @@ public class ClienteService {
 
     private final ClienteRepository repository;
     private final UsuarioService usuarioService;
+    private final PedidoRepository pedidoRepository;
 
-    public ClienteService(ClienteRepository repository, UsuarioService usuarioService) {
+    public ClienteService(ClienteRepository repository, UsuarioService usuarioService,
+                          PedidoRepository pedidoRepository) {
         this.repository = repository;
         this.usuarioService = usuarioService;
+        this.pedidoRepository = pedidoRepository;
     }
 
     public List<Cliente> listar() {
@@ -78,6 +84,10 @@ public class ClienteService {
     /** Exclui o cliente e a conta de acesso associada. */
     public void excluir(String id) {
         Cliente cliente = buscar(id);
+        if (pedidoRepository.existsByClienteIdAndStatusIn(id, StatusPedido.ATIVOS)) {
+            throw new RegraNegocioException(
+                    "Não é possível excluir o cadastro com pedidos ativos. Cancele-os antes.");
+        }
         repository.delete(cliente);
         if (cliente.getUsuarioId() != null) {
             usuarioService.excluir(cliente.getUsuarioId());

@@ -4,7 +4,9 @@ import br.com.aluguel.exception.RegraNegocioException;
 import br.com.aluguel.model.Automovel;
 import br.com.aluguel.model.Proprietario;
 import br.com.aluguel.model.TipoProprietario;
+import br.com.aluguel.model.StatusPedido;
 import br.com.aluguel.repository.AutomovelRepository;
+import br.com.aluguel.repository.PedidoRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -34,13 +36,16 @@ class AutomovelServiceTest {
     @Mock
     private AutomovelRepository repository;
 
+    @Mock
+    private PedidoRepository pedidoRepository;
+
     private AutomovelService service;
     private Automovel automovel;
 
     @BeforeEach
     void setUp() {
         Clock clock = Clock.fixed(Instant.parse("2026-06-01T12:00:00Z"), ZoneId.of("UTC"));
-        service = new AutomovelService(repository, clock);
+        service = new AutomovelService(repository, pedidoRepository, clock);
         automovel = new Automovel();
         automovel.setMarca("Fiat");
         automovel.setModelo("Argo");
@@ -88,6 +93,16 @@ class AutomovelServiceTest {
 
         assertThatThrownBy(() -> service.excluir("1", BANCO))
                 .isInstanceOf(AccessDeniedException.class);
+        verify(repository, never()).delete(any());
+    }
+
+    @Test
+    void naoExcluiAutomovelComPedidoAtivo() {
+        automovel.setProprietario(CLIENTE);
+        when(repository.findById("1")).thenReturn(Optional.of(automovel));
+        when(pedidoRepository.existsByAutomovelIdAndStatusIn("1", StatusPedido.ATIVOS)).thenReturn(true);
+
+        assertThatThrownBy(() -> service.excluir("1", CLIENTE)).isInstanceOf(RegraNegocioException.class);
         verify(repository, never()).delete(any());
     }
 

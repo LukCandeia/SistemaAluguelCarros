@@ -22,6 +22,7 @@
                 <a class="nav-link" th:href="@{/agentes/meu}">Meu cadastro</a>
             </th:block>
             <th:block th:if="${usuarioLogado != null and usuarioLogado.cliente}">
+                <a class="nav-link" th:href="@{/pedidos}">Meus pedidos</a>
                 <a class="nav-link" th:href="@{/clientes/meu}">Meu cadastro</a>
             </th:block>
         </div>
@@ -45,5 +46,10 @@
     <div th:if="${sucesso}" class="alert alert-success" th:text="${sucesso}"></div>
     <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
 </div>
+<!--/* Badge colorido conforme o status do pedido. */-->
+<span th:fragment="status(s)" class="badge" th:classappend="${s.name() == 'EM_ANALISE'} ? 'bg-warning text-dark'
+      : (${s.name() == 'APROVADO'} ? 'bg-success'
+      : (${s.name() == 'CONTRATO_EM_EXECUCAO'} ? 'bg-primary'
+      : (${s.name() == 'REPROVADO'} ? 'bg-danger' : 'bg-secondary')))" th:text="${s.descricao}"></span>
 </body>
 </html>

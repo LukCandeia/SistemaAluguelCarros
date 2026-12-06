@@ -6,7 +6,9 @@ import br.com.aluguel.model.Cliente;
 import br.com.aluguel.model.Emprego;
 import br.com.aluguel.model.Perfil;
 import br.com.aluguel.model.Usuario;
+import br.com.aluguel.model.StatusPedido;
 import br.com.aluguel.repository.ClienteRepository;
+import br.com.aluguel.repository.PedidoRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -34,6 +36,9 @@ class ClienteServiceTest {
 
     @Mock
     private UsuarioService usuarioService;
+
+    @Mock
+    private PedidoRepository pedidoRepository;
 
     @InjectMocks
     private ClienteService service;
@@ -143,6 +148,15 @@ class ClienteServiceTest {
 
         verify(repository).delete(atual);
         verify(usuarioService).excluir("u1");
+    }
+
+    @Test
+    void naoExcluiClienteComPedidoAtivo() {
+        when(repository.findById("1")).thenReturn(Optional.of(new Cliente()));
+        when(pedidoRepository.existsByClienteIdAndStatusIn("1", StatusPedido.ATIVOS)).thenReturn(true);
+
+        assertThatThrownBy(() -> service.excluir("1")).isInstanceOf(RegraNegocioException.class);
+        verify(repository, never()).delete(any());
     }
 
     @Test

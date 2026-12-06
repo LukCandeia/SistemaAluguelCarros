@@ -54,6 +54,8 @@ public class AutomovelController {
         model.addAttribute("automovel", automovel);
         model.addAttribute("ehProprietario",
                 automovel.getProprietario().mesmoQue(proprietarioService.doUsuario(usuario.getId())));
+        model.addAttribute("podeAlugar", usuario.isCliente() && automovel.isDisponivelParaAluguel()
+                && !automovel.getProprietario().mesmoQue(proprietarioService.doUsuario(usuario.getId())));
         return "automoveis/detalhe";
     }
 
@@ -120,7 +122,12 @@ public class AutomovelController {
     @PostMapping("/{id}/excluir")
     public String excluir(@PathVariable String id, @AuthenticationPrincipal UsuarioAutenticado usuario,
                           RedirectAttributes redirect) {
-        service.excluir(id, eu(usuario));
+        try {
+            service.excluir(id, eu(usuario));
+        } catch (RegraNegocioException e) {
+            redirect.addFlashAttribute("erro", e.getMessage());
+            return "redirect:/automoveis/" + id;
+        }
         redirect.addFlashAttribute("sucesso", "Automóvel excluído");
         return "redirect:/automoveis/meus";
     }
