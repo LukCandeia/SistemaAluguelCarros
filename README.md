@@ -19,15 +19,15 @@
 ## 🚧 Status do Projeto
 
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
-![Sprint](https://img.shields.io/badge/sprint-1%20%E2%80%94%20modelagem-blue)
+![Sprint](https://img.shields.io/badge/sprint-2%20%E2%80%94%20primeiro%20incremento-blue)
 ![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3-6DB33F?logo=springboot)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4-6DB33F?logo=springboot)
 ![MongoDB](https://img.shields.io/badge/MongoDB-7-47A248?logo=mongodb)
 
 | Sprint | Entregas | Situação |
-|---|---|---|
+|---|---|---|---|
 | 1 — Modelagem | Casos de uso, histórias de usuário, diagrama de classes, diagrama de pacotes | ✅ Concluída |
-| 2 — Primeiro incremento | Diagramas revisados, diagrama de componentes, estrutura MVC, CRUD de clientes | ⏳ A fazer |
+| 2 — Primeiro incremento | Diagramas revisados, diagrama de componentes, estrutura MVC, CRUD de clientes | ✅ Concluída |
 | 3 — Protótipo funcional | Pedidos, avaliação financeira, automóveis, agentes, contrato de crédito | ⏳ A fazer |
 
 ---
@@ -74,7 +74,7 @@ automóveis** no catálogo, que ficam disponíveis para aluguel por outros clien
 ### Perfis de usuário
 
 | Perfil | Responsabilidades |
-|---|---|
+|---|---|---|
 | **Cliente** | Cadastra-se; mantém seus dados e até 3 vínculos empregatícios; anuncia e gerencia os próprios automóveis; cria, consulta, edita e cancela os próprios pedidos; confirma a execução de pedidos aprovados. |
 | **Agente** (Empresa ou Banco) | Cadastra-se; gerencia os automóveis da instituição; consulta pedidos pendentes; registra avaliações financeiras. Agentes do tipo **Banco** também concedem contratos de crédito. |
 
@@ -87,7 +87,7 @@ Nome, CNPJ, endereço, telefone, tipo (`EMPRESA` ou `BANCO`), e-mail e senha.
 ### Status do pedido
 
 | Status | Significado |
-|---|---|
+|---|---|---|
 | `EM_ANALISE` | Pedido criado pelo cliente e aguardando avaliação. |
 | `APROVADO` | Pedido aprovado financeiramente pelo agente. |
 | `REPROVADO` | Pedido recusado na análise financeira. |
@@ -122,11 +122,12 @@ Transições permitidas: `EM_ANALISE → APROVADO | REPROVADO | CANCELADO` e
 ### Back-end
 
 - **Java 21**
-- **Spring Boot 3** (Spring Web MVC)
+- **Spring Boot 4** (Spring Web MVC)
 - **Spring Security** (autenticação por formulário e BCrypt)
 - **Spring Data MongoDB**
 - **Bean Validation / Hibernate Validator**
 - **Maven** (com Maven Wrapper)
+- **Docker Compose** (opcional, para o MongoDB)
 
 ### Banco de dados
 
@@ -152,7 +153,7 @@ View (Thymeleaf) → Controller → Service → Repository → MongoDB
 ```
 
 | Camada | Responsabilidade |
-|---|---|
+|---|---|---|
 | `view` | Templates Thymeleaf que exibem os dados e os formulários. |
 | `controller` | Recebe as requisições HTTP, aciona os serviços e escolhe a view. |
 | `dto` | Objetos de formulário com validação de entrada. |
@@ -178,11 +179,14 @@ View (Thymeleaf) → Controller → Service → Repository → MongoDB
 Os diagramas são escritos em PlantUML e versionados por sprint, preservando a evolução
 do modelo.
 
-| Diagrama | Sprint 1 |
-|---|---|
-| Casos de Uso | [casos-de-uso.puml](docs/uml/sprint1/casos-de-uso.puml) |
-| Classes | [classes.puml](docs/uml/sprint1/classes.puml) |
-| Pacotes | [pacotes.puml](docs/uml/sprint1/pacotes.puml) |
+| Diagrama | Sprint 1 | Sprint 2 |
+|---|---|---|
+| Casos de Uso | [casos-de-uso.puml](docs/uml/sprint1/casos-de-uso.puml) | [casos-de-uso.puml](docs/uml/sprint2/casos-de-uso.puml) |
+| Classes | [classes.puml](docs/uml/sprint1/classes.puml) | [classes.puml](docs/uml/sprint2/classes.puml) |
+| Pacotes | [pacotes.puml](docs/uml/sprint1/pacotes.puml) | [pacotes.puml](docs/uml/sprint2/pacotes.puml) |
+| Componentes | — | [componentes.puml](docs/uml/sprint2/componentes.puml) |
+
+As mudanças entre sprints estão descritas em [docs/uml/README.md](docs/uml/README.md).
 
 As histórias de usuário estão em [docs/historias-de-usuario.md](docs/historias-de-usuario.md).
 
@@ -209,12 +213,45 @@ As histórias de usuário estão em [docs/historias-de-usuario.md](docs/historia
 
 ## 🔧 Instalação e Execução
 
-> A definir na Sprint 2, junto com a estrutura inicial da aplicação.
-
 ### Pré-requisitos
 
-- Java 21 ou superior
-- MongoDB 7 (local ou via Docker)
+- **Java 21** ou superior
+- **MongoDB 7** ou superior, instalado localmente **ou** via Docker
+- Não é necessário instalar o Maven: o projeto inclui o Maven Wrapper (`mvnw`)
+
+### Banco de dados
+
+**Opção 1 — MongoDB instalado localmente (Windows):**
+
+```powershell
+winget install MongoDB.Server
+```
+
+O MongoDB passa a rodar como serviço do Windows em `localhost:27017`.
+
+**Opção 2 — Docker:**
+
+```bash
+docker compose up -d
+```
+
+### Variáveis de ambiente
+
+| Variável | Descrição | Padrão |
+|---|---|---|
+| `MONGODB_URI` | URI de conexão com o MongoDB | `mongodb://localhost:27017/aluguel_carros` |
+
+### Como executar
+
+```bash
+# Windows
+.\mvnw spring-boot:run
+
+# Linux / macOS
+./mvnw spring-boot:run
+```
+
+A aplicação ficará disponível em **http://localhost:8080**.
 
 ---
 
@@ -223,10 +260,24 @@ As histórias de usuário estão em [docs/historias-de-usuario.md](docs/historia
 ```
 .
 ├── docs/
-│   ├── planejamento.md          # Planejamento consolidado do projeto
-│   ├── historias-de-usuario.md  # Histórias de usuário
-│   └── uml/
-│       └── sprint1/             # Diagramas da Sprint 1 (PlantUML)
+│   ├── planejamento.md            # Planejamento consolidado do projeto
+│   ├── historias-de-usuario.md    # Histórias de usuário
+│   └── uml/                       # Diagramas PlantUML por sprint
+├── src/
+│   ├── main/
+│   │   ├── java/br/com/aluguel/
+│   │   │   ├── controller/        # Controllers MVC
+│   │   │   ├── exception/         # Exceções de negócio
+│   │   │   ├── model/             # Documentos MongoDB
+│   │   │   ├── repository/        # Repositórios Spring Data
+│   │   │   └── service/           # Regras de negócio
+│   │   └── resources/
+│   │       ├── templates/         # Views Thymeleaf
+│   │       ├── static/            # CSS
+│   │       └── application.properties
+│   └── test/                      # Testes unitários
+├── docker-compose.yml             # MongoDB via Docker (opcional)
+├── pom.xml
 └── README.md
 ```
 
@@ -240,17 +291,21 @@ As histórias de usuário estão em [docs/historias-de-usuario.md](docs/historia
 
 ## 🧪 Testes
 
-> A definir na Sprint 2.
+Testes unitários das regras de negócio com **JUnit 5** e **Mockito**:
+
+```bash
+./mvnw test
+```
 
 ---
 
 ## ✅ Funcionalidades Implementadas e Pendências
 
 | Funcionalidade | Situação |
-|---|---|
+|---|---|---|
 | Modelagem UML da Sprint 1 | ✅ Concluída |
 | Histórias de usuário | ✅ Concluída |
-| CRUD de clientes | ⏳ Pendente |
+| CRUD de clientes | ✅ Concluída |
 | Autenticação e perfis | ⏳ Pendente |
 | CRUD de agentes | ⏳ Pendente |
 | CRUD de automóveis | ⏳ Pendente |
@@ -274,7 +329,7 @@ As histórias de usuário estão em [docs/historias-de-usuario.md](docs/historia
 ## 👥 Autores
 
 | Nome | GitHub | LinkedIn | E-mail |
-|---|---|---|---|
+|---|---|---|---|---|
 | Lukas Candeia | [@LukCandeia](https://github.com/LukCandeia) | _a preencher_ | _a preencher_ |
 
 ---

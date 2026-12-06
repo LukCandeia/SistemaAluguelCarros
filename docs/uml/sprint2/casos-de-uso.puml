@@ -1,0 +1,69 @@
+@startuml casos-de-uso
+title Sistema de Aluguel de Automóveis — Casos de Uso (Sprint 2)
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Usuário" as Usuario
+actor "Cliente" as Cliente
+actor "Agente" as Agente
+actor "Banco" as Banco
+actor "Empresa" as Empresa
+
+Usuario <|-- Cliente
+Usuario <|-- Agente
+Agente <|-- Banco
+Agente <|-- Empresa
+
+rectangle "Sistema de Aluguel de Automóveis" {
+  usecase "UC01 Autenticar-se" as UC01
+  usecase "UC02 Consultar catálogo\nde automóveis" as UC02
+
+  usecase "UC03 Cadastrar-se\ncomo cliente" as UC03
+  usecase "UC04 Manter dados pessoais\ne vínculos (máx. 3)" as UC04
+  usecase "UC05 Manter meus\nautomóveis" as UC05
+  usecase "UC06 Criar pedido\nde aluguel" as UC06
+  usecase "UC07 Consultar pedidos\ne histórico de status" as UC07
+  usecase "UC08 Editar pedido" as UC08
+  usecase "UC09 Cancelar pedido" as UC09
+  usecase "UC10 Confirmar execução\ndo contrato" as UC10
+
+  usecase "UC11 Cadastrar-se\ncomo agente" as UC11
+  usecase "UC12 Manter automóveis\nda instituição" as UC12
+  usecase "UC13 Consultar pedidos\npendentes" as UC13
+  usecase "UC14 Avaliar pedido\nfinanceiramente" as UC14
+  usecase "UC15 Atualizar status\ndo pedido" as UC15
+  usecase "UC16 Conceder contrato\nde crédito" as UC16
+  usecase "UC17 Verificar disponibilidade\ndo automóvel" as UC17
+}
+
+Usuario --> UC01
+Usuario --> UC02
+
+Cliente --> UC03
+Cliente --> UC04
+Cliente --> UC05
+Cliente --> UC06
+Cliente --> UC07
+Cliente --> UC08
+Cliente --> UC09
+Cliente --> UC10
+
+Agente --> UC11
+Agente --> UC12
+Agente --> UC13
+Agente --> UC14
+Banco --> UC16
+
+UC06 ..> UC17 : <<include>>
+UC08 ..> UC17 : <<include>>
+UC09 ..> UC15 : <<include>>
+UC10 ..> UC15 : <<include>>
+UC14 ..> UC15 : <<include>>
+UC16 ..> UC14 : <<extend>>\n[parecer aprovado]
+
+note right of UC06
+  Cliente não pode alugar o próprio
+  automóvel; período não pode sobrepor
+  outro pedido ativo.
+end note
+@enduml

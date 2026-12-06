@@ -1,0 +1,60 @@
+@startuml componentes
+title Sistema de Aluguel de Automóveis — Diagrama de Componentes (Sprint 2)
+skinparam componentStyle uml2
+
+actor "Usuário" as usuario
+
+node "Navegador" {
+  [Páginas HTML\n(Bootstrap 5)] as browser
+}
+
+node "Aplicação Spring Boot" {
+  component "Spring Web MVC\n(DispatcherServlet)" as dispatcher
+  component "Thymeleaf\n(View Engine)" as thymeleaf
+
+  package "Controllers" {
+    [HomeController] as homeCtrl
+    [ClienteController] as clienteCtrl
+    [GlobalExceptionHandler] as handler
+  }
+
+  package "Services" {
+    [ClienteService] as clienteSvc
+  }
+
+  package "Repositories" {
+    [ClienteRepository] as clienteRepo
+  }
+
+  component "Spring Data MongoDB" as springData
+  component "Bean Validation" as validation
+}
+
+database "MongoDB" {
+  [coleção clientes] as colClientes
+}
+
+usuario --> browser
+browser --> dispatcher : HTTP
+dispatcher --> homeCtrl
+dispatcher --> clienteCtrl
+clienteCtrl --> validation : valida formulário
+clienteCtrl --> clienteSvc
+clienteCtrl --> thymeleaf : renderiza view
+handler --> thymeleaf
+clienteSvc --> clienteRepo
+clienteRepo --> springData
+springData --> colClientes : MongoDB Driver
+thymeleaf --> browser : HTML
+
+note right of clienteSvc
+  Regras: máximo de 3 vínculos,
+  rendimento positivo, CPF único.
+end note
+
+note bottom of Services
+  Sprint 3: Usuario, Agente, Automovel,
+  Pedido e ContratoCredito seguirão o
+  mesmo padrão Controller → Service → Repository.
+end note
+@enduml

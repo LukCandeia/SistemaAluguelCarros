@@ -1,0 +1,167 @@
+@startuml classes
+title Sistema de Aluguel de Automóveis — Diagrama de Classes (Sprint 2)
+skinparam classAttributeIconSize 0
+hide empty members
+
+enum Perfil {
+  CLIENTE
+  AGENTE
+}
+
+enum TipoAgente {
+  EMPRESA
+  BANCO
+}
+
+enum TipoProprietario {
+  CLIENTE
+  EMPRESA
+  BANCO
+}
+
+enum StatusPedido {
+  EM_ANALISE
+  APROVADO
+  REPROVADO
+  CANCELADO
+  CONTRATO_EM_EXECUCAO
+  + podeTransitarPara(destino: StatusPedido): boolean
+}
+
+enum Parecer {
+  APROVADO
+  REPROVADO
+}
+
+enum SituacaoCredito {
+  ATIVO
+  QUITADO
+  INADIMPLENTE
+}
+
+class Usuario <<Document>> {
+  - id: String
+  - email: String
+  - senhaHash: String
+  - perfil: Perfil
+}
+
+class Endereco {
+  - logradouro: String
+  - numero: String
+  - complemento: String
+  - bairro: String
+  - cidade: String
+  - uf: String
+  - cep: String
+}
+
+class Cliente <<Document>> {
+  - id: String
+  - nome: String
+  - cpf: String
+  - rg: String
+  - profissao: String
+  + {static} MAX_EMPREGOS: int = 3
+  + rendaTotal(): BigDecimal
+}
+
+class Emprego {
+  - entidadeEmpregadora: String
+  - rendimento: BigDecimal
+}
+
+class Agente <<Document>> {
+  - id: String
+  - nome: String
+  - cnpj: String
+  - telefone: String
+  - tipo: TipoAgente
+  + isBanco(): boolean
+}
+
+class Proprietario {
+  - tipo: TipoProprietario
+  - referenciaId: String
+}
+
+class Automovel <<Document>> {
+  - id: String
+  - marca: String
+  - modelo: String
+  - ano: int
+  - placa: String
+  - matricula: String
+  - disponivelParaAluguel: boolean
+  + pertenceA(usuarioId: String): boolean
+}
+
+class Pedido <<Document>> {
+  - id: String
+  - dataInicio: LocalDate
+  - dataFim: LocalDate
+  - dataCriacao: LocalDateTime
+  - status: StatusPedido
+  + editarPeriodo(inicio: LocalDate, fim: LocalDate): void
+  + cancelar(): void
+  + registrarAvaliacao(a: AvaliacaoFinanceira): void
+  + confirmarExecucao(): void
+  + isAtivo(): boolean
+}
+
+class AvaliacaoFinanceira {
+  - dataAnalise: LocalDateTime
+  - parecer: Parecer
+  - observacao: String
+}
+
+class HistoricoStatus {
+  - status: StatusPedido
+  - dataAlteracao: LocalDateTime
+  - alteradoPor: String
+}
+
+class ContratoCredito <<Document>> {
+  - id: String
+  - valorFinanciado: BigDecimal
+  - prazoMeses: int
+  - taxaJurosMensal: BigDecimal
+  - situacao: SituacaoCredito
+}
+
+Usuario --> Perfil
+Cliente "1" --> "1" Usuario : conta
+Agente "1" --> "1" Usuario : conta
+Cliente *-- "1" Endereco
+Agente *-- "1" Endereco
+Cliente *-- "0..3" Emprego : vínculos
+Agente --> TipoAgente
+
+Automovel *-- "1" Proprietario
+Proprietario --> TipoProprietario
+Proprietario ..> Cliente : referencia (CLIENTE)
+Proprietario ..> Agente : referencia (EMPRESA/BANCO)
+
+Pedido "0..*" --> "1" Cliente : solicitante
+Pedido "0..*" --> "1" Automovel
+Pedido "0..*" --> "0..1" Agente : responsável
+Pedido --> StatusPedido
+Pedido *-- "0..1" AvaliacaoFinanceira
+Pedido *-- "1..*" HistoricoStatus
+AvaliacaoFinanceira "0..*" --> "1" Agente : avaliador
+AvaliacaoFinanceira --> Parecer
+
+ContratoCredito "0..1" --> "1" Pedido
+ContratoCredito "0..*" --> "1" Agente : banco
+ContratoCredito --> SituacaoCredito
+
+note bottom of ContratoCredito
+  Concedido apenas por Agente
+  do tipo BANCO, para Pedido APROVADO.
+end note
+
+note right of Cliente
+  Máximo de 3 vínculos
+  empregatícios.
+end note
+@enduml
