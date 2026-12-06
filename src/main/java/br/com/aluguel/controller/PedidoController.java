@@ -2,12 +2,15 @@ package br.com.aluguel.controller;
 
 import br.com.aluguel.dto.PedidoForm;
 import br.com.aluguel.exception.RegraNegocioException;
+import br.com.aluguel.model.Agente;
 import br.com.aluguel.model.Automovel;
 import br.com.aluguel.model.Cliente;
 import br.com.aluguel.model.Pedido;
 import br.com.aluguel.security.UsuarioAutenticado;
 import br.com.aluguel.service.AutomovelService;
+import br.com.aluguel.service.AgenteService;
 import br.com.aluguel.service.ClienteService;
+import br.com.aluguel.service.ContratoCreditoService;
 import br.com.aluguel.service.PedidoService;
 import jakarta.validation.Valid;
 import org.springframework.security.access.AccessDeniedException;
@@ -34,12 +37,17 @@ public class PedidoController {
     private final PedidoService service;
     private final ClienteService clienteService;
     private final AutomovelService automovelService;
+    private final ContratoCreditoService contratoService;
+    private final AgenteService agenteService;
 
     public PedidoController(PedidoService service, ClienteService clienteService,
-                            AutomovelService automovelService) {
+                            AutomovelService automovelService, ContratoCreditoService contratoService,
+                            AgenteService agenteService) {
         this.service = service;
         this.clienteService = clienteService;
         this.automovelService = automovelService;
+        this.contratoService = contratoService;
+        this.agenteService = agenteService;
     }
 
     @GetMapping
@@ -54,6 +62,10 @@ public class PedidoController {
         Pedido pedido = usuario.isAgente() ? service.buscar(id) : service.buscarDoCliente(id, cliente(usuario));
         model.addAttribute("pedido", pedido);
         model.addAttribute("ehDono", usuario.isCliente());
+        model.addAttribute("contrato", contratoService.buscarPorPedido(id).orElse(null));
+        boolean ehBanco = usuario.isAgente() && agenteService.buscarPorUsuario(usuario.getId())
+                .map(Agente::isBanco).orElse(false);
+        model.addAttribute("podeConcederContrato", ehBanco && contratoService.podeReceberContrato(pedido));
         return "pedidos/detalhe";
     }
 

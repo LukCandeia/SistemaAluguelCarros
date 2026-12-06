@@ -43,6 +43,16 @@
         </div>
     </div>
 
+    <div class="card mb-4" th:if="${contrato != null}">
+        <div class="card-body">
+            <h2 class="h5">Contrato de crédito</h2>
+            <th:block th:replace="~{contratos/dados :: dados(${contrato})}"></th:block>
+        </div>
+    </div>
+
+    <a th:if="${podeConcederContrato}" class="btn btn-primary mb-4"
+       th:href="@{/contratos/novo(pedidoId=${pedido.id})}">Conceder contrato de crédito</a>
+
     <a th:if="${!ehDono and pedido.editavel}" class="btn btn-primary mb-4"
        th:href="@{/avaliacoes/{id}(id=${pedido.id})}">Avaliar pedido</a>
 

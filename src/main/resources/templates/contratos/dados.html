@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/* Dados do contrato, exibidos no detalhe do contrato e no detalhe do pedido. */-->
+<dl th:fragment="dados(c)" class="row mb-0">
+    <dt class="col-sm-3">Banco</dt><dd class="col-sm-9" th:text="${c.bancoNome}"></dd>
+    <dt class="col-sm-3">Cliente</dt><dd class="col-sm-9" th:text="${c.clienteNome}"></dd>
+    <dt class="col-sm-3">Automóvel</dt><dd class="col-sm-9" th:text="${c.automovelDescricao}"></dd>
+    <dt class="col-sm-3">Valor financiado</dt>
+    <dd class="col-sm-9" th:text="${'R$ ' + #numbers.formatDecimal(c.valorFinanciado, 1, 'POINT', 2, 'COMMA')}"></dd>
+    <dt class="col-sm-3">Prazo e juros</dt>
+    <dd class="col-sm-9" th:text="${c.prazoMeses + ' meses a ' + #numbers.formatDecimal(c.taxaJurosMensal, 1, 'POINT', 2, 'COMMA') + '% ao mês'}"></dd>
+    <dt class="col-sm-3">Parcela</dt>
+    <dd class="col-sm-9" th:text="${c.prazoMeses + 'x R$ ' + #numbers.formatDecimal(c.valorParcela, 1, 'POINT', 2, 'COMMA') + ' (total R$ ' + #numbers.formatDecimal(c.valorTotalPago, 1, 'POINT', 2, 'COMMA') + ')'}"></dd>
+    <dt class="col-sm-3">Situação</dt><dd class="col-sm-9" th:text="${c.situacao.descricao}"></dd>
+    <dt class="col-sm-3">Concessão</dt>
+    <dd class="col-sm-9" th:text="${#temporals.format(c.dataConcessao, 'dd/MM/yyyy HH:mm')}"></dd>
+</dl>
+</body>
+</html>

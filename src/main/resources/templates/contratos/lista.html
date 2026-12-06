@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Contratos de crédito')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <h1 class="h3 mb-3">Contratos de crédito concedidos</h1>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <p class="text-muted">Para conceder um contrato, abra um pedido aprovado em "Avaliações".</p>
+
+    <p th:if="${#lists.isEmpty(contratos)}" class="text-muted">Nenhum contrato concedido.</p>
+    <table th:unless="${#lists.isEmpty(contratos)}" class="table table-hover bg-white">
+        <thead>
+        <tr>
+            <th>Concessão</th>
+            <th>Cliente</th>
+            <th>Automóvel</th>
+            <th class="text-end">Financiado</th>
+            <th class="text-end">Parcela</th>
+            <th>Situação</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${contratos}">
+            <td th:text="${#temporals.format(c.dataConcessao, 'dd/MM/yyyy')}"></td>
+            <td th:text="${c.clienteNome}"></td>
+            <td th:text="${c.automovelDescricao}"></td>
+            <td class="text-end" th:text="${'R$ ' + #numbers.formatDecimal(c.valorFinanciado, 1, 'POINT', 2, 'COMMA')}"></td>
+            <td class="text-end" th:text="${c.prazoMeses + 'x R$ ' + #numbers.formatDecimal(c.valorParcela, 1, 'POINT', 2, 'COMMA')}"></td>
+            <td th:text="${c.situacao.descricao}"></td>
+            <td class="text-end"><a class="btn btn-sm btn-outline-secondary" th:href="@{/contratos/{id}(id=${c.id})}">Ver</a></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

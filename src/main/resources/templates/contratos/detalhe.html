@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Contrato de crédito')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <div class="card mb-4"><div class="card-body">
+        <h1 class="h4 card-title">Contrato de crédito</h1>
+        <th:block th:replace="~{contratos/dados :: dados(${contrato})}"></th:block>
+    </div></div>
+
+    <form th:if="${ehBancoConcedente}" th:action="@{/contratos/{id}/situacao(id=${contrato.id})}" method="post"
+          class="d-flex gap-2 align-items-end mb-4">
+        <div>
+            <label class="form-label" for="situacao">Alterar situação</label>
+            <select class="form-select" id="situacao" name="situacao">
+                <option th:each="s : ${situacoes}" th:value="${s}" th:text="${s.descricao}"
+                        th:selected="${s == contrato.situacao}"></option>
+            </select>
+        </div>
+        <button class="btn btn-outline-primary" type="submit">Salvar</button>
+    </form>
+
+    <a class="btn btn-secondary" th:href="@{/pedidos/{id}(id=${contrato.pedidoId})}">Ver pedido</a>
+    <a class="btn btn-secondary" th:href="@{/contratos}">Voltar</a>
+</main>
+</body>
+</html>
