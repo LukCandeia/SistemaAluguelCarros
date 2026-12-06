@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Clientes')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3">Clientes</h1>
+        <a class="btn btn-primary" th:href="@{/clientes/novo}">Novo cliente</a>
+    </div>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <p th:if="${#lists.isEmpty(clientes)}" class="text-muted">Nenhum cliente cadastrado.</p>
+
+    <table th:unless="${#lists.isEmpty(clientes)}" class="table table-hover bg-white">
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>CPF</th>
+            <th>Profissão</th>
+            <th class="text-end">Renda total</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${clientes}">
+            <td th:text="${c.nome}"></td>
+            <td th:text="${c.cpf}"></td>
+            <td th:text="${c.profissao}"></td>
+            <td class="text-end" th:text="${'R$ ' + #numbers.formatDecimal(c.rendaTotal(), 1, 'POINT', 2, 'COMMA')}"></td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-secondary" th:href="@{/clientes/{id}(id=${c.id})}">Ver</a>
+                <a class="btn btn-sm btn-outline-primary" th:href="@{/clientes/{id}/editar(id=${c.id})}">Editar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

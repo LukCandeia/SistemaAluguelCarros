@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cliente')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <div class="card">
+        <div class="card-body">
+            <h1 class="h4 card-title" th:text="${cliente.nome}"></h1>
+            <dl class="row mb-0">
+                <dt class="col-sm-3">CPF</dt><dd class="col-sm-9" th:text="${cliente.cpf}"></dd>
+                <dt class="col-sm-3">RG</dt><dd class="col-sm-9" th:text="${cliente.rg}"></dd>
+                <dt class="col-sm-3">Profissão</dt><dd class="col-sm-9" th:text="${cliente.profissao}"></dd>
+                <dt class="col-sm-3">Endereço</dt><dd class="col-sm-9" th:text="${cliente.endereco}"></dd>
+                <dt class="col-sm-3">Renda total</dt>
+                <dd class="col-sm-9" th:text="${'R$ ' + #numbers.formatDecimal(cliente.rendaTotal(), 1, 'POINT', 2, 'COMMA')}"></dd>
+            </dl>
+        </div>
+    </div>
+
+    <h2 class="h5 mt-4">Vínculos empregatícios</h2>
+    <p th:if="${#lists.isEmpty(cliente.empregos)}" class="text-muted">Nenhum vínculo informado.</p>
+    <ul th:unless="${#lists.isEmpty(cliente.empregos)}" class="list-group mb-4">
+        <li th:each="e : ${cliente.empregos}" class="list-group-item d-flex justify-content-between">
+            <span th:text="${e.entidadeEmpregadora}"></span>
+            <span th:text="${'R$ ' + #numbers.formatDecimal(e.rendimento, 1, 'POINT', 2, 'COMMA')}"></span>
+        </li>
+    </ul>
+
+    <div class="d-flex gap-2">
+        <a class="btn btn-primary" th:href="@{/clientes/{id}/editar(id=${cliente.id})}">Editar</a>
+        <form th:action="@{/clientes/{id}/excluir(id=${cliente.id})}" method="post"
+              onsubmit="return confirm('Excluir este cliente?');">
+            <button class="btn btn-outline-danger" type="submit">Excluir</button>
+        </form>
+        <a class="btn btn-secondary" th:href="@{/clientes}">Voltar</a>
+    </div>
+</main>
+</body>
+</html>
