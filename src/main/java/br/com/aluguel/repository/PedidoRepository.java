@@ -16,6 +16,8 @@ public interface PedidoRepository extends MongoRepository<Pedido, String> {
 
     List<Pedido> findByStatusOrderByDataCriacaoAsc(StatusPedido status);
 
+    List<Pedido> findByAgenteResponsavelIdOrderByAvaliacaoDataAnaliseDesc(String agenteId);
+
     boolean existsByAutomovelIdAndStatusIn(String automovelId, Collection<StatusPedido> status);
 
     boolean existsByClienteIdAndStatusIn(String clienteId, Collection<StatusPedido> status);

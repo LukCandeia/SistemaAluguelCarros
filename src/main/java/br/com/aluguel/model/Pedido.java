@@ -47,6 +47,8 @@ public class Pedido {
     private String agenteResponsavelId;
     private String agenteResponsavelNome;
 
+    private AvaliacaoFinanceira avaliacao;
+
     private List<HistoricoStatus> historicoStatus = new ArrayList<>();
 
     /**
@@ -62,6 +64,20 @@ public class Pedido {
         }
         status = novo;
         historicoStatus.add(new HistoricoStatus(novo, quando, responsavel));
+    }
+
+    /**
+     * Registra a avaliação financeira, define o agente responsável e muda o status
+     * conforme o parecer. Só é possível avaliar pedidos em análise.
+     */
+    public void registrarAvaliacao(AvaliacaoFinanceira avaliacao, String responsavel) {
+        if (status != StatusPedido.EM_ANALISE) {
+            throw new RegraNegocioException("Apenas pedidos em análise podem ser avaliados");
+        }
+        alterarStatus(avaliacao.getParecer().getStatusResultante(), avaliacao.getDataAnalise(), responsavel);
+        this.avaliacao = avaliacao;
+        this.agenteResponsavelId = avaliacao.getAgenteId();
+        this.agenteResponsavelNome = avaliacao.getAgenteNome();
     }
 
     public long getQuantidadeDiarias() {
@@ -110,6 +126,8 @@ public class Pedido {
     public void setAgenteResponsavelId(String agenteResponsavelId) { this.agenteResponsavelId = agenteResponsavelId; }
     public String getAgenteResponsavelNome() { return agenteResponsavelNome; }
     public void setAgenteResponsavelNome(String agenteResponsavelNome) { this.agenteResponsavelNome = agenteResponsavelNome; }
+    public AvaliacaoFinanceira getAvaliacao() { return avaliacao; }
+    public void setAvaliacao(AvaliacaoFinanceira avaliacao) { this.avaliacao = avaliacao; }
     public List<HistoricoStatus> getHistoricoStatus() { return historicoStatus; }
     public void setHistoricoStatus(List<HistoricoStatus> historicoStatus) { this.historicoStatus = historicoStatus; }
 }

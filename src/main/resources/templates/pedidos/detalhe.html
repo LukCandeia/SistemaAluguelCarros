@@ -30,6 +30,22 @@
         </div>
     </div>
 
+    <div class="card mb-4" th:if="${pedido.avaliacao != null}">
+        <div class="card-body">
+            <h2 class="h5">Avaliação financeira</h2>
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Parecer</dt><dd class="col-sm-9" th:text="${pedido.avaliacao.parecer.descricao}"></dd>
+                <dt class="col-sm-3">Agente</dt><dd class="col-sm-9" th:text="${pedido.avaliacao.agenteNome}"></dd>
+                <dt class="col-sm-3">Data da análise</dt>
+                <dd class="col-sm-9" th:text="${#temporals.format(pedido.avaliacao.dataAnalise, 'dd/MM/yyyy HH:mm')}"></dd>
+                <dt class="col-sm-3">Justificativa</dt><dd class="col-sm-9" th:text="${pedido.avaliacao.observacao}"></dd>
+            </dl>
+        </div>
+    </div>
+
+    <a th:if="${!ehDono and pedido.editavel}" class="btn btn-primary mb-4"
+       th:href="@{/avaliacoes/{id}(id=${pedido.id})}">Avaliar pedido</a>
+
     <div class="d-flex gap-2 mb-4" th:if="${ehDono}">
         <a th:if="${pedido.editavel}" class="btn btn-outline-primary"
            th:href="@{/pedidos/{id}/editar(id=${pedido.id})}">Editar período</a>

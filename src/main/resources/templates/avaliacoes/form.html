@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Avaliar pedido')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container mb-5">
+    <h1 class="h3 mb-3">Avaliação financeira</h1>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card h-100"><div class="card-body">
+                <h2 class="h5">Pedido</h2>
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Automóvel</dt><dd class="col-sm-8" th:text="${pedido.automovelDescricao}"></dd>
+                    <dt class="col-sm-4">Período</dt>
+                    <dd class="col-sm-8" th:text="${#temporals.format(pedido.dataInicio, 'dd/MM/yyyy') + ' a ' + #temporals.format(pedido.dataFim, 'dd/MM/yyyy') + ' (' + pedido.quantidadeDiarias + ' diárias)'}"></dd>
+                    <dt class="col-sm-4">Valor total</dt>
+                    <dd class="col-sm-8" th:text="${'R$ ' + #numbers.formatDecimal(pedido.valorTotal, 1, 'POINT', 2, 'COMMA')}"></dd>
+                    <dt class="col-sm-4">Status</dt>
+                    <dd class="col-sm-8"><span th:replace="~{fragments/layout :: status(${pedido.status})}"></span></dd>
+                </dl>
+            </div></div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100"><div class="card-body">
+                <h2 class="h5">Cliente</h2>
+                <dl class="row mb-2">
+                    <dt class="col-sm-4">Nome</dt><dd class="col-sm-8" th:text="${cliente.nome}"></dd>
+                    <dt class="col-sm-4">CPF</dt><dd class="col-sm-8" th:text="${cliente.cpf}"></dd>
+                    <dt class="col-sm-4">Profissão</dt><dd class="col-sm-8" th:text="${cliente.profissao}"></dd>
+                    <dt class="col-sm-4">Renda total</dt>
+                    <dd class="col-sm-8" th:text="${'R$ ' + #numbers.formatDecimal(cliente.rendaTotal(), 1, 'POINT', 2, 'COMMA')}"></dd>
+                </dl>
+                <p th:if="${#lists.isEmpty(cliente.empregos)}" class="text-muted mb-0">Nenhum vínculo empregatício informado.</p>
+                <ul th:unless="${#lists.isEmpty(cliente.empregos)}" class="list-group list-group-flush">
+                    <li th:each="e : ${cliente.empregos}" class="list-group-item d-flex justify-content-between px-0">
+                        <span th:text="${e.entidadeEmpregadora}"></span>
+                        <span th:text="${'R$ ' + #numbers.formatDecimal(e.rendimento, 1, 'POINT', 2, 'COMMA')}"></span>
+                    </li>
+                </ul>
+            </div></div>
+        </div>
+    </div>
+
+    <form th:if="${pedido.editavel}" th:object="${form}" th:action="@{/avaliacoes/{id}(id=${pedido.id})}"
+          method="post" class="card card-body">
+        <h2 class="h5">Parecer</h2>
+        <div class="mb-3">
+            <div class="form-check form-check-inline" th:each="p : ${pareceres}">
+                <input class="form-check-input" type="radio" th:field="*{parecer}" th:value="${p}">
+                <label class="form-check-label" th:for="${#ids.prev('parecer')}" th:text="${p.descricao}"></label>
+            </div>
+            <div class="text-danger small" th:errors="*{parecer}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="observacao">Justificativa</label>
+            <textarea class="form-control" rows="4" th:field="*{observacao}" th:errorclass="is-invalid"></textarea>
+            <div class="invalid-feedback" th:errors="*{observacao}"></div>
+        </div>
+        <div>
+            <button class="btn btn-primary" type="submit">Registrar avaliação</button>
+            <a class="btn btn-secondary" th:href="@{/avaliacoes}">Voltar</a>
+        </div>
+    </form>
+    <div th:unless="${pedido.editavel}" class="alert alert-info">
+        Este pedido não está mais em análise.
+        <a th:href="@{/pedidos/{id}(id=${pedido.id})}">Ver detalhes</a>
+    </div>
+</main>
+</body>
+</html>
