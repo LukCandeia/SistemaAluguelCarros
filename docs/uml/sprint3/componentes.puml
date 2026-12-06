@@ -1,0 +1,101 @@
+@startuml componentes
+title Sistema de Aluguel de Automóveis — Diagrama de Componentes (Sprint 3)
+skinparam componentStyle uml2
+left to right direction
+
+actor "Cliente" as cliente
+actor "Agente" as agente
+
+node "Navegador" {
+  [Páginas HTML\n(Thymeleaf + Bootstrap 5)] as browser
+}
+
+node "Aplicação Spring Boot" {
+  component "Spring Security\n(login, perfis, CSRF)" as security
+  component "Spring Web MVC" as dispatcher
+
+  package "Controllers" {
+    [AuthController] as authC
+    [ClienteController] as clienteC
+    [AgenteController] as agenteC
+    [AutomovelController] as autoC
+    [PedidoController] as pedidoC
+    [AvaliacaoController] as avalC
+    [ContratoCreditoController] as contratoC
+  }
+
+  package "Services" {
+    [UsuarioService] as usuarioS
+    [ClienteService] as clienteS
+    [AgenteService] as agenteS
+    [AutomovelService] as autoS
+    [ProprietarioService] as propS
+    [PedidoService] as pedidoS
+    [AvaliacaoService] as avalS
+    [ContratoCreditoService] as contratoS
+  }
+
+  component "Repositories\n(Spring Data MongoDB)" as repos
+  component "Thymeleaf" as thymeleaf
+  component "DadosExemplo" as seed
+}
+
+database "MongoDB" {
+  [usuarios] as cUsuarios
+  [clientes] as cClientes
+  [agentes] as cAgentes
+  [automoveis] as cAutomoveis
+  [pedidos] as cPedidos
+  [contratos] as cContratos
+}
+
+cliente --> browser
+agente --> browser
+browser --> security : HTTP
+security --> dispatcher
+dispatcher --> authC
+dispatcher --> clienteC
+dispatcher --> agenteC
+dispatcher --> autoC
+dispatcher --> pedidoC
+dispatcher --> avalC
+dispatcher --> contratoC
+
+authC --> clienteS
+authC --> agenteS
+clienteC --> clienteS
+agenteC --> agenteS
+autoC --> autoS
+autoC --> propS
+pedidoC --> pedidoS
+pedidoC --> contratoS
+avalC --> avalS
+contratoC --> contratoS
+
+clienteS --> usuarioS
+agenteS --> usuarioS
+pedidoS --> autoS
+avalS --> pedidoS
+contratoS --> pedidoS
+seed --> clienteS
+seed --> pedidoS
+
+usuarioS --> repos
+clienteS --> repos
+agenteS --> repos
+autoS --> repos
+propS --> repos
+pedidoS --> repos
+avalS --> repos
+contratoS --> repos
+
+repos --> cUsuarios
+repos --> cClientes
+repos --> cAgentes
+repos --> cAutomoveis
+repos --> cPedidos
+repos --> cContratos
+
+dispatcher --> thymeleaf
+thymeleaf --> browser : HTML
+@enduml

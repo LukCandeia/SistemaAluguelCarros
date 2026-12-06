@@ -5,7 +5,7 @@
 | Camada | Tecnologia |
 |---|---|
 | Linguagem / build | Java 21 + Maven |
-| Framework | Spring Boot 3 (Spring Web MVC) |
+| Framework | Spring Boot 4 (Spring Web MVC) |
 | View | Thymeleaf + Bootstrap 5 (renderização no servidor) |
 | Persistência | MongoDB + Spring Data MongoDB |
 | Segurança | Spring Security (form login, BCrypt, `ROLE_CLIENTE`, `ROLE_AGENTE`) |

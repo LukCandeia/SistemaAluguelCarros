@@ -1,0 +1,32 @@
+@startuml estados-pedido
+title Sistema de Aluguel de Automóveis — Estados do Pedido (Sprint 3)
+hide empty description
+
+[*] --> EM_ANALISE : cliente cria o pedido
+
+EM_ANALISE : Em análise
+APROVADO : Aprovado
+REPROVADO : Reprovado
+CANCELADO : Cancelado
+CONTRATO_EM_EXECUCAO : Contrato em execução
+
+EM_ANALISE --> APROVADO : agente registra\nparecer APROVADO
+EM_ANALISE --> REPROVADO : agente registra\nparecer REPROVADO
+EM_ANALISE --> CANCELADO : cliente cancela
+APROVADO --> CONTRATO_EM_EXECUCAO : cliente confirma
+APROVADO --> CANCELADO : cliente cancela
+
+REPROVADO --> [*]
+CANCELADO --> [*]
+CONTRATO_EM_EXECUCAO --> [*]
+
+note right of EM_ANALISE
+  Único estado em que o cliente
+  pode editar o período.
+end note
+
+note bottom of APROVADO
+  Banco pode conceder contrato
+  de crédito (também em execução).
+end note
+@enduml

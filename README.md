@@ -18,17 +18,17 @@
 
 ## Status do Projeto
 
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
-![Sprint](https://img.shields.io/badge/sprint-2%20%E2%80%94%20primeiro%20incremento-blue)
+![Status](https://img.shields.io/badge/status-conclu%C3%ADdo-brightgreen)
+![Sprint](https://img.shields.io/badge/sprint-3%20%E2%80%94%20prot%C3%B3tipo%20funcional-blue)
 ![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4-6DB33F?logo=springboot)
 ![MongoDB](https://img.shields.io/badge/MongoDB-7-47A248?logo=mongodb)
 
 | Sprint | Entregas | Situação |
-|---|---|---|---|
+|---|---|---|
 | 1 — Modelagem | Casos de uso, histórias de usuário, diagrama de classes, diagrama de pacotes | Concluída |
 | 2 — Primeiro incremento | Diagramas revisados, diagrama de componentes, estrutura MVC, CRUD de clientes | Concluída |
-| 3 — Protótipo funcional | Pedidos, avaliação financeira, automóveis, agentes, contrato de crédito | A fazer |
+| 3 — Protótipo funcional | Pedidos, avaliação financeira, automóveis, agentes, contrato de crédito, diagramas finais e de estados | Concluída |
 
 ---
 
@@ -74,7 +74,7 @@ automóveis** no catálogo, que ficam disponíveis para aluguel por outros clien
 ### Perfis de usuário
 
 | Perfil | Responsabilidades |
-|---|---|---|
+|---|---|
 | **Cliente** | Cadastra-se; mantém seus dados e até 3 vínculos empregatícios; anuncia e gerencia os próprios automóveis; cria, consulta, edita e cancela os próprios pedidos; confirma a execução de pedidos aprovados. |
 | **Agente** (Empresa ou Banco) | Cadastra-se; gerencia os automóveis da instituição; consulta pedidos pendentes; registra avaliações financeiras. Agentes do tipo **Banco** também concedem contratos de crédito. |
 
@@ -87,7 +87,7 @@ Nome, CNPJ, endereço, telefone, tipo (`EMPRESA` ou `BANCO`), e-mail e senha.
 ### Status do pedido
 
 | Status | Significado |
-|---|---|---|
+|---|---|
 | `EM_ANALISE` | Pedido criado pelo cliente e aguardando avaliação. |
 | `APROVADO` | Pedido aprovado financeiramente pelo agente. |
 | `REPROVADO` | Pedido recusado na análise financeira. |
@@ -153,7 +153,7 @@ View (Thymeleaf) → Controller → Service → Repository → MongoDB
 ```
 
 | Camada | Responsabilidade |
-|---|---|---|
+|---|---|
 | `view` | Templates Thymeleaf que exibem os dados e os formulários. |
 | `controller` | Recebe as requisições HTTP, aciona os serviços e escolhe a view. |
 | `dto` | Objetos de formulário com validação de entrada. |
@@ -161,6 +161,8 @@ View (Thymeleaf) → Controller → Service → Repository → MongoDB
 | `repository` | Acesso ao MongoDB via Spring Data. |
 | `model` | Documentos do MongoDB e enums do domínio. |
 | `security` | Autenticação e autorização por perfil. |
+| `config` | Relógio injetável (`Clock`) e carga de dados de exemplo. |
+| `exception` | Exceções de negócio e de recurso não encontrado. |
 
 ### Decisões de modelagem
 
@@ -171,6 +173,10 @@ View (Thymeleaf) → Controller → Service → Repository → MongoDB
 - **O contrato de crédito é uma coleção própria**, por ser opcional e ter ciclo de vida
   independente.
 - **O pedido guarda um histórico de status**, permitindo ao cliente acompanhar sua evolução.
+- **O pedido copia o valor da diária** do automóvel no momento da criação, para que uma
+  mudança de preço posterior não altere pedidos já feitos. Valor total = diárias x valor da diária.
+- **A parcela do contrato usa a Tabela Price:** `PMT = PV * i / (1 - (1 + i)^-n)`, com juros
+  zero tratados como divisão simples.
 
 ---
 
@@ -179,12 +185,15 @@ View (Thymeleaf) → Controller → Service → Repository → MongoDB
 Os diagramas são escritos em PlantUML e versionados por sprint, preservando a evolução
 do modelo.
 
-| Diagrama | Sprint 1 | Sprint 2 |
-|---|---|---|
-| Casos de Uso | [casos-de-uso.puml](docs/uml/sprint1/casos-de-uso.puml) | [casos-de-uso.puml](docs/uml/sprint2/casos-de-uso.puml) |
-| Classes | [classes.puml](docs/uml/sprint1/classes.puml) | [classes.puml](docs/uml/sprint2/classes.puml) |
-| Pacotes | [pacotes.puml](docs/uml/sprint1/pacotes.puml) | [pacotes.puml](docs/uml/sprint2/pacotes.puml) |
-| Componentes | — | [componentes.puml](docs/uml/sprint2/componentes.puml) |
+| Diagrama | Sprint 1 | Sprint 2 | Sprint 3 |
+|---|---|---|---|
+| Casos de Uso | [casos-de-uso.puml](docs/uml/sprint1/casos-de-uso.puml) | [casos-de-uso.puml](docs/uml/sprint2/casos-de-uso.puml) | [casos-de-uso.puml](docs/uml/sprint3/casos-de-uso.puml) |
+| Classes | [classes.puml](docs/uml/sprint1/classes.puml) | [classes.puml](docs/uml/sprint2/classes.puml) | [classes.puml](docs/uml/sprint3/classes.puml) |
+| Pacotes | [pacotes.puml](docs/uml/sprint1/pacotes.puml) | [pacotes.puml](docs/uml/sprint2/pacotes.puml) | [pacotes.puml](docs/uml/sprint3/pacotes.puml) |
+| Componentes | — | [componentes.puml](docs/uml/sprint2/componentes.puml) | [componentes.puml](docs/uml/sprint3/componentes.puml) |
+| Estados do Pedido | — | — | [estados-pedido.puml](docs/uml/sprint3/estados-pedido.puml) |
+
+Cada `.puml` tem um `.svg` gerado ao lado, que pode ser aberto direto no navegador.
 
 As mudanças entre sprints estão descritas em [docs/uml/README.md](docs/uml/README.md).
 
@@ -240,6 +249,7 @@ docker compose up -d
 | Variável | Descrição | Padrão |
 |---|---|---|
 | `MONGODB_URI` | URI de conexão com o MongoDB | `mongodb://localhost:27017/aluguel_carros` |
+| `APP_DADOS_EXEMPLO_HABILITADO` | Cria dados de demonstração com o banco vazio | `true` |
 
 ### Como executar
 
@@ -266,10 +276,13 @@ A aplicação ficará disponível em **http://localhost:8080**.
 ├── src/
 │   ├── main/
 │   │   ├── java/br/com/aluguel/
+│   │   │   ├── config/            # Clock e dados de exemplo
 │   │   │   ├── controller/        # Controllers MVC
+│   │   │   ├── dto/               # Formulários com validação
 │   │   │   ├── exception/         # Exceções de negócio
 │   │   │   ├── model/             # Documentos MongoDB
 │   │   │   ├── repository/        # Repositórios Spring Data
+│   │   │   ├── security/          # Spring Security
 │   │   │   └── service/           # Regras de negócio
 │   │   └── resources/
 │   │       ├── templates/         # Views Thymeleaf
@@ -285,13 +298,27 @@ A aplicação ficará disponível em **http://localhost:8080**.
 
 ## Demonstração
 
-> A definir na Sprint 3, com capturas de tela do protótipo funcional.
+Na primeira execução com o banco vazio, a aplicação cria automaticamente dados de
+exemplo (classe `config/DadosExemplo`): clientes, agentes, automóveis, pedidos em todos
+os status e um contrato de crédito. Todos os usuários usam a senha `senha123`.
+
+| E-mail | Perfil | O que mostrar |
+|---|---|---|
+| `ana@exemplo.com` | Cliente | Pedido aprovado com contrato, pedido cancelado, automóvel próprio anunciado |
+| `bruno@exemplo.com` | Cliente | Pedido em análise e pedido reprovado |
+| `locadora@exemplo.com` | Agente (Empresa) | Automóveis da empresa, avaliação de pedidos pendentes |
+| `banco@exemplo.com` | Agente (Banco) | Concessão e acompanhamento de contratos de crédito |
+
+Para desativar a carga, defina `app.dados-exemplo.habilitado=false` em
+`application.properties`. Ela nunca roda se já existir algum usuário no banco.
 
 ---
 
 ## Testes
 
-Testes unitários das regras de negócio com **JUnit 5** e **Mockito**:
+Testes unitários das regras de negócio dos serviços e da máquina de estados do pedido,
+com **JUnit 5**, **Mockito** e **AssertJ**, além de um teste de carga do contexto Spring
+(este exige o MongoDB em execução):
 
 ```bash
 ./mvnw test
@@ -302,7 +329,7 @@ Testes unitários das regras de negócio com **JUnit 5** e **Mockito**:
 ## Funcionalidades Implementadas e Pendências
 
 | Funcionalidade | Situação |
-|---|---|---|
+|---|---|
 | Modelagem UML da Sprint 1 | Concluída |
 | Histórias de usuário | Concluída |
 | CRUD de clientes | Concluída |
@@ -312,6 +339,12 @@ Testes unitários das regras de negócio com **JUnit 5** e **Mockito**:
 | Pedidos de aluguel | Concluída |
 | Avaliação financeira | Concluída |
 | Contrato de crédito | Concluída |
+| Diagramas finais e diagrama de estados | Concluída |
+| Dados de exemplo para demonstração | Concluída |
+| Painel administrativo | Fora do escopo |
+| Aceite do pedido pelo proprietário do automóvel | Pendente (a avaliação é feita por qualquer agente) |
+| Pagamento e devolução do veículo | Pendente |
+| Melhoria do design das telas | Pendente |
 
 ---
 
@@ -329,7 +362,7 @@ Testes unitários das regras de negócio com **JUnit 5** e **Mockito**:
 ## Autores
 
 | Nome | GitHub | LinkedIn | E-mail |
-|---|---|---|---|---|
+|---|---|---|---|
 | Lukas Candeia | [@LukCandeia](https://github.com/LukCandeia) | _a preencher_ | _a preencher_ |
 
 ---
