@@ -54,10 +54,7 @@ h1, .h3 { font-size: 2.25rem; line-height: 1.1; }
 .text-muted { color: var(--texto-suave) !important; }
 
 /* Foco sempre visível, na cor da faixa amarela. */
-:focus-visible {
-    outline: 3px solid var(--faixa-amarela);
-    outline-offset: 2px;
-}
+:focus-visible { outline: 3px solid var(--faixa-amarela); outline-offset: 2px; }
 
 /* ---------- Barra superior (ecoa a faixa azul da placa) ---------- */
 
@@ -74,10 +71,7 @@ h1, .h3 { font-size: 2.25rem; line-height: 1.1; }
     letter-spacing: .04em;
 }
 
-.barra .nav-link {
-    font-weight: 500;
-    color: rgba(255, 255, 255, .82);
-}
+.barra .nav-link { font-weight: 500; color: rgba(255, 255, 255, .82); }
 
 .barra .nav-link:hover,
 .barra .nav-link.active { color: #fff; }
@@ -107,15 +101,9 @@ h1, .h3 { font-size: 2.25rem; line-height: 1.1; }
 
 /* ---------- Superfícies ---------- */
 
-.card {
-    border: 1px solid var(--linha);
-    box-shadow: none;
-}
+.card { border: 1px solid var(--linha); box-shadow: none; }
 
-.table {
-    --bs-table-bg: #fff;
-    border: 1px solid var(--linha);
-}
+.table { --bs-table-bg: #fff; border: 1px solid var(--linha); }
 
 .table > thead th {
     font-weight: 600;
@@ -223,11 +211,7 @@ main { padding-top: 2rem; padding-bottom: 4rem; }
     margin-bottom: 1.25rem;
 }
 
-.abertura p {
-    max-width: 52ch;
-    font-size: 1.15rem;
-    color: var(--texto-suave);
-}
+.abertura p { max-width: 52ch; font-size: 1.15rem; color: var(--texto-suave); }
 
 /* Quadro de chaves: a frota disponível, como no balcão de uma locadora. */
 .quadro-chaves {
@@ -237,11 +221,7 @@ main { padding-top: 2rem; padding-bottom: 4rem; }
     color: #fff;
 }
 
-.quadro-chaves h2 {
-    color: #fff;
-    font-size: 1.25rem;
-    margin-bottom: 1rem;
-}
+.quadro-chaves h2 { color: #fff; font-size: 1.25rem; margin-bottom: 1rem; }
 
 .quadro-chaves ul {
     list-style: none;
@@ -251,11 +231,7 @@ main { padding-top: 2rem; padding-bottom: 4rem; }
     gap: .75rem;
 }
 
-.quadro-chaves li {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
+.quadro-chaves li { display: flex; align-items: center; gap: 1rem; }
 
 .quadro-chaves .modelo { flex: 1; font-weight: 500; }
 
@@ -280,10 +256,7 @@ main { padding-top: 2rem; padding-bottom: 4rem; }
     border-top: 4px dashed var(--faixa-amarela);
 }
 
-.percurso li {
-    counter-increment: etapa;
-    padding: 1.25rem 1.5rem 0 0;
-}
+.percurso li { counter-increment: etapa; padding: 1.25rem 1.5rem 0 0; }
 
 .percurso li::before {
     content: counter(etapa);
@@ -318,10 +291,7 @@ main { padding-top: 2rem; padding-bottom: 4rem; }
 
 .vaga + .vaga { border-top: 2px dashed var(--linha); }
 
-.vaga__modelo {
-    font: 600 1.45rem/1.1 var(--fonte-placa);
-    margin: 0;
-}
+.vaga__modelo { font: 600 1.45rem/1.1 var(--fonte-placa); margin: 0; }
 
 .vaga__dono { color: var(--texto-suave); font-size: .95rem; margin: .2rem 0 0; }
 
@@ -333,10 +303,7 @@ main { padding-top: 2rem; padding-bottom: 4rem; }
     min-width: 10rem;
 }
 
-.vaga__preco small {
-    font: 400 .9rem var(--fonte-texto);
-    color: var(--texto-suave);
-}
+.vaga__preco small { font: 400 .9rem var(--fonte-texto); color: var(--texto-suave); }
 
 .marca-seu {
     display: inline-block;
@@ -429,17 +396,9 @@ main { padding-top: 2rem; padding-bottom: 4rem; }
     border-top: 3px dashed var(--faixa-amarela);
 }
 
-.trajeto__faixa span {
-    position: relative;
-    background: #fff;
-    padding: 0 .6rem;
-}
+.trajeto__faixa span { position: relative; background: #fff; padding: 0 .6rem; }
 
-.trajeto__total {
-    text-align: right;
-    padding-left: 1.25rem;
-    border-left: 1px solid var(--linha);
-}
+.trajeto__total { text-align: right; padding-left: 1.25rem; border-left: 1px solid var(--linha); }
 
 .trajeto__total small { display: block; color: var(--texto-suave); font-size: .85rem; }
 .trajeto__total strong {
@@ -465,10 +424,7 @@ main { padding-top: 2rem; padding-bottom: 4rem; }
     border-left: 3px solid var(--linha);
 }
 
-.linha-tempo li {
-    position: relative;
-    padding: 0 0 1.25rem 1rem;
-}
+.linha-tempo li { position: relative; padding: 0 0 1.25rem 1rem; }
 
 .linha-tempo li:last-child { padding-bottom: 0; }
 

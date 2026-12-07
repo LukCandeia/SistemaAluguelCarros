@@ -1,7 +1,10 @@
-# Sistema Web de Aluguel de Automóveis
+# Locar: Sistema Web de Aluguel de Automóveis
 
 > [!NOTE]
 > Sistema web para gestão de pedidos de aluguel de automóveis, com cadastro de clientes, agentes (empresas e bancos) e automóveis, além da avaliação financeira dos pedidos e da concessão de contratos de crédito.
+
+**Demonstração online:** [locar-vg5r.onrender.com](https://locar-vg5r.onrender.com). Entre com `ana@exemplo.com` e a senha `senha123`
+(outros usuários na seção [Demonstração](#demonstração)).
 
 <table>
   <tr>
@@ -23,6 +26,7 @@
 ![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4-6DB33F?logo=springboot)
 ![MongoDB](https://img.shields.io/badge/MongoDB-7-47A248?logo=mongodb)
+[![Deploy](https://img.shields.io/badge/deploy-Render-46E3B7?logo=render)](https://locar-vg5r.onrender.com)
 
 | Sprint | Entregas | Situação |
 |---|---|---|
@@ -55,6 +59,7 @@
 
 ## Links Úteis
 
+- [Demonstração online](https://locar-vg5r.onrender.com)
 - [Planejamento do projeto](docs/planejamento.md)
 - [Histórias de usuário](docs/historias-de-usuario.md)
 - [Diagramas UML](docs/uml)
@@ -118,7 +123,8 @@ Transições permitidas: `EM_ANALISE → APROVADO | REPROVADO | CANCELADO` e
 ### Front-end
 
 - **Thymeleaf** (renderização no servidor)
-- **Bootstrap 5**
+- **Bootstrap 5**, com tema próprio inspirado na placa Mercosul
+- Fontes **Barlow** e **Barlow Condensed**
 
 ### Back-end
 
@@ -128,11 +134,15 @@ Transições permitidas: `EM_ANALISE → APROVADO | REPROVADO | CANCELADO` e
 - **Spring Data MongoDB**
 - **Bean Validation / Hibernate Validator**
 - **Maven** (com Maven Wrapper)
-- **Docker Compose** (opcional, para o MongoDB)
+- **Docker** (imagem da aplicação) e **Docker Compose** (opcional, para o MongoDB local)
 
 ### Banco de dados
 
-- **MongoDB**
+- **MongoDB** (local) e **MongoDB Atlas** (demonstração online)
+
+### Hospedagem
+
+- **Render** (plano gratuito, a partir do `Dockerfile`)
 
 ### Testes
 
@@ -316,6 +326,7 @@ cerca de um minuto para voltar no acesso seguinte.
 │   │       ├── static/            # CSS
 │   │       └── application.properties
 │   └── test/                      # Testes unitários
+├── Dockerfile                     # Imagem da aplicação para o deploy
 ├── docker-compose.yml             # MongoDB via Docker (opcional)
 ├── pom.xml
 └── README.md
@@ -324,6 +335,12 @@ cerca de um minuto para voltar no acesso seguinte.
 ---
 
 ## Demonstração
+
+A aplicação está publicada em **[locar-vg5r.onrender.com](https://locar-vg5r.onrender.com)**.
+
+> [!NOTE]
+> A hospedagem usa o plano gratuito do Render: depois de 15 minutos sem acesso o serviço
+> é desligado, e o primeiro acesso seguinte leva cerca de um minuto para carregar.
 
 Na primeira execução com o banco vazio, a aplicação cria automaticamente dados de
 exemplo (classe `config/DadosExemplo`): clientes, agentes, automóveis, pedidos em todos
@@ -371,7 +388,8 @@ com **JUnit 5**, **Mockito** e **AssertJ**, além de um teste de carga do contex
 | Painel administrativo | Fora do escopo |
 | Aceite do pedido pelo proprietário do automóvel | Pendente (a avaliação é feita por qualquer agente) |
 | Pagamento e devolução do veículo | Pendente |
-| Melhoria do design das telas | Pendente |
+| Identidade visual das telas | Concluída |
+| Deploy (Render + MongoDB Atlas) | Concluída |
 
 ---
 
