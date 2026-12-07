@@ -42,6 +42,7 @@
 - [Modelagem UML](#modelagem-uml)
 - [Regras de Negócio](#regras-de-negócio)
 - [Instalação e Execução](#instalação-e-execução)
+- [Deploy](#deploy)
 - [Estrutura de Pastas](#estrutura-de-pastas)
 - [Demonstração](#demonstração)
 - [Testes](#testes)
@@ -250,6 +251,7 @@ docker compose up -d
 |---|---|---|
 | `MONGODB_URI` | URI de conexão com o MongoDB | `mongodb://localhost:27017/aluguel_carros` |
 | `APP_DADOS_EXEMPLO_HABILITADO` | Cria dados de demonstração com o banco vazio | `true` |
+| `PORT` | Porta HTTP (definida automaticamente pela hospedagem) | `8080` |
 
 ### Como executar
 
@@ -262,6 +264,31 @@ docker compose up -d
 ```
 
 A aplicação ficará disponível em **http://localhost:8080**.
+
+---
+
+## Deploy
+
+A versão de demonstração usa apenas planos gratuitos:
+
+- **Banco:** MongoDB Atlas, cluster Free (512 MB).
+- **Aplicação:** Render, Web Service gratuito a partir do `Dockerfile` do repositório.
+
+Passos:
+
+1. No MongoDB Atlas, crie um cluster Free, um usuário do banco e libere o acesso de rede
+   (`0.0.0.0/0`, pois o plano gratuito do Render não tem IP fixo). Copie a URI de conexão.
+2. No Render, crie um **Web Service** a partir deste repositório, com runtime **Docker**
+   e plano **Free**.
+3. Cadastre a variável de ambiente `MONGODB_URI` com a URI do Atlas, incluindo o nome do
+   banco: `mongodb+srv://usuario:senha@cluster.../aluguel_carros?retryWrites=true&w=majority`.
+4. A cada push na branch `main`, o Render gera uma nova versão automaticamente.
+
+No primeiro acesso, os dados de exemplo são criados no Atlas. A URI nunca deve ser
+versionada: ela fica apenas nas variáveis de ambiente do Render.
+
+Limitações do plano gratuito: o serviço é desligado após 15 minutos sem acesso e leva
+cerca de um minuto para voltar no acesso seguinte.
 
 ---
 
