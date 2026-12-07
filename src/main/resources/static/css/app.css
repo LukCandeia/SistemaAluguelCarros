@@ -1,3 +1,517 @@
-body {
-    background-color: #f8f9fa;
+/*
+ * Tema do AlugaCar sobre o Bootstrap 5.3.
+ *
+ * A identidade vem da placa Mercosul: o azul da faixa superior é a cor principal,
+ * a fonte condensada lembra os caracteres da placa e os status do pedido usam as
+ * cores de sinalização de trânsito. O Bootstrap continua cuidando de grid,
+ * formulários e componentes; aqui só redefinimos variáveis e criamos os
+ * componentes próprios (placa, status, pátio, trajeto e linha do tempo).
+ */
+
+:root {
+    --azul-mercosul: #0b3a8c;
+    --azul-escuro: #082b69;
+    --asfalto: #22262d;
+    --pista: #e9ecef;
+    --faixa-amarela: #e8a600;
+    --sinal-verde: #1e7a4c;
+    --sinal-vermelho: #b3261e;
+    --linha: #d3d8de;
+    --texto-suave: #5b636e;
+
+    --fonte-texto: "Barlow", system-ui, sans-serif;
+    --fonte-placa: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+    --bs-body-font-family: var(--fonte-texto);
+    --bs-body-font-size: 1.0625rem;
+    --bs-body-line-height: 1.55;
+    --bs-body-bg: var(--pista);
+    --bs-body-color: var(--asfalto);
+    --bs-secondary-color: var(--texto-suave);
+    --bs-primary: var(--azul-mercosul);
+    --bs-primary-rgb: 11, 58, 140;
+    --bs-link-color: var(--azul-mercosul);
+    --bs-link-color-rgb: 11, 58, 140;
+    --bs-link-hover-color: var(--azul-escuro);
+    --bs-border-color: var(--linha);
+    --bs-border-radius: .375rem;
+    --bs-focus-ring-color: rgba(232, 166, 0, .55);
+}
+
+/* ---------- Tipografia ---------- */
+
+h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
+    font-family: var(--fonte-placa);
+    font-weight: 600;
+    letter-spacing: .01em;
+    color: var(--asfalto);
+}
+
+h1, .h3 { font-size: 2.25rem; line-height: 1.1; }
+.h4 { font-size: 1.6rem; }
+.h5 { font-size: 1.3rem; }
+
+.text-muted { color: var(--texto-suave) !important; }
+
+/* Foco sempre visível, na cor da faixa amarela. */
+:focus-visible {
+    outline: 3px solid var(--faixa-amarela);
+    outline-offset: 2px;
+}
+
+/* ---------- Barra superior (ecoa a faixa azul da placa) ---------- */
+
+.barra {
+    background: var(--azul-mercosul);
+    border-bottom: 4px solid #fff;
+    box-shadow: 0 1px 0 var(--linha);
+}
+
+.barra .navbar-brand {
+    font-family: var(--fonte-placa);
+    font-weight: 600;
+    font-size: 1.6rem;
+    letter-spacing: .04em;
+}
+
+.barra .nav-link {
+    font-weight: 500;
+    color: rgba(255, 255, 255, .82);
+}
+
+.barra .nav-link:hover,
+.barra .nav-link.active { color: #fff; }
+
+.barra .navbar-text { color: rgba(255, 255, 255, .7); font-size: .95rem; }
+
+/* ---------- Botões ---------- */
+
+.btn { font-weight: 600; }
+
+.btn-primary {
+    --bs-btn-bg: var(--azul-mercosul);
+    --bs-btn-border-color: var(--azul-mercosul);
+    --bs-btn-hover-bg: var(--azul-escuro);
+    --bs-btn-hover-border-color: var(--azul-escuro);
+    --bs-btn-active-bg: var(--azul-escuro);
+    --bs-btn-active-border-color: var(--azul-escuro);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--azul-mercosul);
+    --bs-btn-border-color: var(--azul-mercosul);
+    --bs-btn-hover-bg: var(--azul-mercosul);
+    --bs-btn-hover-border-color: var(--azul-mercosul);
+    --bs-btn-active-bg: var(--azul-escuro);
+}
+
+/* ---------- Superfícies ---------- */
+
+.card {
+    border: 1px solid var(--linha);
+    box-shadow: none;
+}
+
+.table {
+    --bs-table-bg: #fff;
+    border: 1px solid var(--linha);
+}
+
+.table > thead th {
+    font-weight: 600;
+    color: var(--texto-suave);
+    font-size: .9rem;
+    border-bottom-width: 2px;
+}
+
+.form-label { font-weight: 500; }
+
+main { padding-top: 2rem; padding-bottom: 4rem; }
+
+.cabecalho-pagina {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: end;
+    margin: 0 0 1.5rem;
+}
+
+.cabecalho-pagina h1 { margin: 0; }
+
+/* ---------- Placa Mercosul ---------- */
+
+/* Proporção aproximada da placa real (400 x 130 mm). */
+.placa {
+    display: inline-flex;
+    flex-direction: column;
+    width: 8.6em;
+    flex-shrink: 0;
+    background: #fff;
+    border: .14em solid var(--asfalto);
+    border-radius: .3em;
+    overflow: hidden;
+    font-size: 1rem;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.placa__faixa {
+    background: var(--azul-mercosul);
+    color: #fff;
+    font: 600 .55em/1 var(--fonte-texto);
+    letter-spacing: .25em;
+    text-align: center;
+    padding: .25em 0 .2em .25em;
+}
+
+.placa__numero {
+    font: 600 1.85em/1.05 var(--fonte-placa);
+    letter-spacing: .07em;
+    text-align: center;
+    color: var(--asfalto);
+    padding: .02em 0 .06em .07em;
+}
+
+.placa--grande { font-size: 2rem; }
+.placa--pequena { font-size: .72rem; }
+
+/* ---------- Status do pedido (cores de sinalização) ---------- */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: .45em;
+    padding: .2em .65em .2em .5em;
+    border-radius: .25rem;
+    font-size: .9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    background: #f1f3f5;
+    color: var(--asfalto);
+}
+
+.status::before {
+    content: "";
+    width: .65em;
+    height: .65em;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status--em_analise { background: #fdf3d6; color: #6e4f00; }
+.status--em_analise::before { background: var(--faixa-amarela); }
+.status--aprovado { background: #e1f1e8; color: var(--sinal-verde); }
+.status--contrato_em_execucao { background: #e3eaf7; color: var(--azul-mercosul); }
+.status--reprovado { background: #f8e3e1; color: var(--sinal-vermelho); }
+.status--cancelado { background: #eceef1; color: var(--texto-suave); }
+
+/* ---------- Página inicial ---------- */
+
+.abertura {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+    padding: 1.5rem 0 3rem;
+}
+
+.abertura h1 {
+    font-size: clamp(2.6rem, 5vw, 4.25rem);
+    line-height: .98;
+    max-width: 17ch;
+    margin-bottom: 1.25rem;
+}
+
+.abertura p {
+    max-width: 52ch;
+    font-size: 1.15rem;
+    color: var(--texto-suave);
+}
+
+/* Quadro de chaves: a frota disponível, como no balcão de uma locadora. */
+.quadro-chaves {
+    background: var(--asfalto);
+    border-radius: .5rem;
+    padding: 1.5rem;
+    color: #fff;
+}
+
+.quadro-chaves h2 {
+    color: #fff;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.quadro-chaves ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: .75rem;
+}
+
+.quadro-chaves li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.quadro-chaves .modelo { flex: 1; font-weight: 500; }
+
+.quadro-chaves .diaria {
+    font-family: var(--fonte-placa);
+    font-size: 1.2rem;
+    font-variant-numeric: tabular-nums;
+    color: #ffd666;
+}
+
+.quadro-chaves .vazio { color: rgba(255, 255, 255, .7); margin: 0; }
+
+/* Percurso do pedido: é uma sequência real, por isso é numerado. */
+.percurso {
+    list-style: none;
+    counter-reset: etapa;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding: 0;
+    margin: 0 0 3rem;
+    border-top: 4px dashed var(--faixa-amarela);
+}
+
+.percurso li {
+    counter-increment: etapa;
+    padding: 1.25rem 1.5rem 0 0;
+}
+
+.percurso li::before {
+    content: counter(etapa);
+    display: block;
+    font: 600 2.4rem/1 var(--fonte-placa);
+    color: var(--azul-mercosul);
+    margin-bottom: .5rem;
+}
+
+.percurso strong { display: block; font-size: 1.1rem; margin-bottom: .25rem; }
+.percurso span { color: var(--texto-suave); font-size: .98rem; }
+
+/* ---------- Pátio (catálogo) ---------- */
+
+.patio {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    border: 1px solid var(--linha);
+    border-radius: .5rem;
+}
+
+/* Cada automóvel ocupa uma vaga, separada da próxima por uma faixa tracejada. */
+.vaga {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    gap: 1.75rem;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+}
+
+.vaga + .vaga { border-top: 2px dashed var(--linha); }
+
+.vaga__modelo {
+    font: 600 1.45rem/1.1 var(--fonte-placa);
+    margin: 0;
+}
+
+.vaga__dono { color: var(--texto-suave); font-size: .95rem; margin: .2rem 0 0; }
+
+.vaga__preco {
+    font: 600 1.7rem/1 var(--fonte-placa);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+    min-width: 10rem;
+}
+
+.vaga__preco small {
+    font: 400 .9rem var(--fonte-texto);
+    color: var(--texto-suave);
+}
+
+.marca-seu {
+    display: inline-block;
+    margin-left: .4rem;
+    padding: 0 .4rem;
+    border: 1px solid var(--azul-mercosul);
+    border-radius: .25rem;
+    color: var(--azul-mercosul);
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.vazio-orientacao {
+    background: #fff;
+    border: 2px dashed var(--linha);
+    border-radius: .5rem;
+    padding: 2rem;
+    color: var(--texto-suave);
+}
+
+/* ---------- Ficha do automóvel ---------- */
+
+.ficha {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--linha);
+    border-radius: .5rem;
+    padding: 2rem;
+    margin: 0 0 1.5rem;
+}
+
+.ficha h1 { margin-bottom: .75rem; }
+
+.dados {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: .35rem 1.5rem;
+    margin: 0;
+}
+
+.dados dt { font-weight: 500; color: var(--texto-suave); }
+.dados dd { margin: 0; }
+
+/* ---------- Detalhe do pedido ---------- */
+
+.pedido-topo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 1rem;
+}
+
+.pedido-topo h1 { margin: 0; }
+.pedido-topo .status { font-size: 1.1rem; padding: .35em .85em .35em .7em; }
+
+/* Trajeto: retirada e devolução ligadas por uma faixa com a quantidade de diárias. */
+.trajeto {
+    display: grid;
+    grid-template-columns: auto minmax(4rem, 1fr) auto auto;
+    gap: 1.25rem;
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--linha);
+    border-radius: .5rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.trajeto__data small { display: block; color: var(--texto-suave); font-size: .85rem; }
+.trajeto__data strong { font: 600 1.5rem/1.1 var(--fonte-placa); }
+
+.trajeto__faixa {
+    position: relative;
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: .9rem;
+}
+
+.trajeto__faixa::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 3px dashed var(--faixa-amarela);
+}
+
+.trajeto__faixa span {
+    position: relative;
+    background: #fff;
+    padding: 0 .6rem;
+}
+
+.trajeto__total {
+    text-align: right;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--linha);
+}
+
+.trajeto__total small { display: block; color: var(--texto-suave); font-size: .85rem; }
+.trajeto__total strong {
+    font: 600 1.9rem/1 var(--fonte-placa);
+    font-variant-numeric: tabular-nums;
+}
+
+.painel {
+    background: #fff;
+    border: 1px solid var(--linha);
+    border-radius: .5rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.painel h2 { font-size: 1.35rem; margin-bottom: 1rem; }
+
+/* Linha do tempo do histórico de status. */
+.linha-tempo {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.25rem;
+    border-left: 3px solid var(--linha);
+}
+
+.linha-tempo li {
+    position: relative;
+    padding: 0 0 1.25rem 1rem;
+}
+
+.linha-tempo li:last-child { padding-bottom: 0; }
+
+.linha-tempo li::before {
+    content: "";
+    position: absolute;
+    left: -1.25rem;
+    top: .35rem;
+    width: 1rem;
+    height: 1rem;
+    margin-left: calc(-.5rem - 1.5px);
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--azul-mercosul);
+}
+
+.linha-tempo li:last-child::before { background: var(--azul-mercosul); }
+
+.linha-tempo small { display: block; color: var(--texto-suave); margin-top: .2rem; }
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 991.98px) {
+    .abertura { grid-template-columns: 1fr; gap: 2rem; padding-top: 2rem; }
+    .percurso { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767.98px) {
+    .vaga {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: .75rem 1.25rem;
+    }
+    .vaga__preco { text-align: left; }
+    .ficha { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem; }
+    .trajeto { grid-template-columns: 1fr 1fr; }
+    .trajeto__faixa { display: none; }
+    .trajeto__total { grid-column: 1 / -1; text-align: left; border-left: 0; padding-left: 0; }
+    .percurso { grid-template-columns: 1fr; }
 }

@@ -9,7 +9,7 @@
     <p class="text-muted">Para conceder um contrato, abra um pedido aprovado em "Avaliações".</p>
 
     <p th:if="${#lists.isEmpty(contratos)}" class="text-muted">Nenhum contrato concedido.</p>
-    <table th:unless="${#lists.isEmpty(contratos)}" class="table table-hover bg-white">
+    <table th:unless="${#lists.isEmpty(contratos)}" class="table table-hover align-middle">
         <thead>
         <tr>
             <th>Concessão</th>

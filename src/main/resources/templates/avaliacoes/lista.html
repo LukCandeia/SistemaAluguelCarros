@@ -8,7 +8,7 @@
     <div th:replace="~{fragments/layout :: mensagens}"></div>
 
     <p th:if="${#lists.isEmpty(pendentes)}" class="text-muted">Nenhum pedido aguardando avaliação.</p>
-    <table th:unless="${#lists.isEmpty(pendentes)}" class="table table-hover bg-white">
+    <table th:unless="${#lists.isEmpty(pendentes)}" class="table table-hover align-middle">
         <thead>
         <tr>
             <th>Criado em</th>
@@ -35,7 +35,7 @@
 
     <h2 class="h4 mt-5 mb-3">Avaliados por mim</h2>
     <p th:if="${#lists.isEmpty(avaliados)}" class="text-muted">Você ainda não avaliou pedidos.</p>
-    <table th:unless="${#lists.isEmpty(avaliados)}" class="table table-sm bg-white">
+    <table th:unless="${#lists.isEmpty(avaliados)}" class="table table-sm align-middle">
         <thead>
         <tr><th>Data da análise</th><th>Cliente</th><th>Automóvel</th><th>Status atual</th><th></th></tr>
         </thead>

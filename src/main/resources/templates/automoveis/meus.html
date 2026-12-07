@@ -4,15 +4,15 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <main class="container">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3">Meus automóveis</h1>
+    <div class="cabecalho-pagina">
+        <h1>Meus automóveis</h1>
         <a class="btn btn-primary" th:href="@{/automoveis/novo}">Novo automóvel</a>
     </div>
     <div th:replace="~{fragments/layout :: mensagens}"></div>
 
-    <p th:if="${#lists.isEmpty(automoveis)}" class="text-muted">Você ainda não cadastrou automóveis.</p>
+    <p th:if="${#lists.isEmpty(automoveis)}" class="vazio-orientacao">Você ainda não cadastrou automóveis. Use Novo automóvel para anunciar um carro no catálogo.</p>
 
-    <table th:unless="${#lists.isEmpty(automoveis)}" class="table table-hover bg-white">
+    <table th:unless="${#lists.isEmpty(automoveis)}" class="table table-hover align-middle">
         <thead>
         <tr>
             <th>Automóvel</th>
@@ -25,11 +25,11 @@
         <tbody>
         <tr th:each="a : ${automoveis}">
             <td th:text="${a.descricao}"></td>
-            <td th:text="${a.placa}"></td>
+            <td><span th:replace="~{fragments/layout :: placa(${a.placa}, 'pequena')}"></span></td>
             <td class="text-end" th:text="${'R$ ' + #numbers.formatDecimal(a.valorDiaria, 1, 'POINT', 2, 'COMMA')}"></td>
             <td>
-                <span th:if="${a.disponivelParaAluguel}" class="badge bg-success">Disponível</span>
-                <span th:unless="${a.disponivelParaAluguel}" class="badge bg-secondary">Fora do catálogo</span>
+                <span th:if="${a.disponivelParaAluguel}" class="status status--aprovado">No catálogo</span>
+                <span th:unless="${a.disponivelParaAluguel}" class="status status--cancelado">Fora do catálogo</span>
             </td>
             <td class="text-end">
                 <a class="btn btn-sm btn-outline-secondary" th:href="@{/automoveis/{id}(id=${a.id})}">Ver</a>

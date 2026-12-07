@@ -4,19 +4,53 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <main class="container">
-    <div class="p-5 bg-light rounded-3">
-        <h1 class="display-6">Sistema de Aluguel de Automóveis</h1>
-        <p class="lead">Gestão de pedidos de aluguel, avaliação financeira e contratos de crédito.</p>
-        <div th:if="${usuarioLogado == null}">
-            <a class="btn btn-primary" th:href="@{/login}">Entrar</a>
-            <a class="btn btn-outline-primary" th:href="@{/cadastro/cliente}">Cadastrar-se como cliente</a>
-            <a class="btn btn-outline-secondary" th:href="@{/cadastro/agente}">Cadastrar-se como agente</a>
+    <section class="abertura">
+        <div>
+            <h1>Alugue carros de locadoras, bancos e outros clientes</h1>
+            <p>
+                Escolha um automóvel no catálogo e informe o período. Um agente analisa o pedido
+                e, se aprovado, um banco pode financiar o valor do aluguel.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-4" th:if="${usuarioLogado == null}">
+                <a class="btn btn-primary btn-lg" th:href="@{/cadastro/cliente}">Criar conta de cliente</a>
+                <a class="btn btn-outline-primary btn-lg" th:href="@{/login}">Entrar</a>
+            </div>
+            <p class="mt-3 small" th:if="${usuarioLogado == null}">
+                Representa uma locadora ou um banco? <a th:href="@{/cadastro/agente}">Cadastre-se como agente</a>.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-4" th:if="${usuarioLogado != null and usuarioLogado.cliente}">
+                <a class="btn btn-primary btn-lg" th:href="@{/automoveis}">Ver catálogo</a>
+                <a class="btn btn-outline-primary btn-lg" th:href="@{/pedidos}">Meus pedidos</a>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-4" th:if="${usuarioLogado != null and usuarioLogado.agente}">
+                <a class="btn btn-primary btn-lg" th:href="@{/avaliacoes}">Analisar pedidos</a>
+                <a class="btn btn-outline-primary btn-lg" th:if="${usuarioEhBanco}" th:href="@{/contratos}">Contratos de crédito</a>
+                <a class="btn btn-outline-primary btn-lg" th:unless="${usuarioEhBanco}" th:href="@{/automoveis/meus}">Automóveis da empresa</a>
+            </div>
         </div>
-        <p th:if="${usuarioLogado != null}" class="mb-0">
-            Conectado como <strong th:text="${usuarioLogado.username}"></strong>
-            (<span th:text="${usuarioLogado.agente} ? 'Agente' : 'Cliente'"></span>).
-        </p>
-    </div>
+
+        <aside class="quadro-chaves" aria-labelledby="titulo-frota">
+            <h2 id="titulo-frota">Disponíveis agora</h2>
+            <ul th:unless="${#lists.isEmpty(frota)}">
+                <li th:each="a : ${frota}">
+                    <span th:replace="~{fragments/layout :: placa(${a.placa}, 'pequena')}"></span>
+                    <span class="modelo" th:text="${a.marca + ' ' + a.modelo}"></span>
+                    <span class="diaria" th:text="${'R$ ' + #numbers.formatDecimal(a.valorDiaria, 1, 'POINT', 0, 'COMMA') + '/dia'}"></span>
+                </li>
+            </ul>
+            <p class="vazio" th:if="${#lists.isEmpty(frota)}">
+                Nenhum automóvel no catálogo ainda. Agentes e clientes podem cadastrar os seus em Meus automóveis.
+            </p>
+        </aside>
+    </section>
+
+    <h2 class="h4 mb-3">Como um pedido anda</h2>
+    <ol class="percurso">
+        <li><strong>Pedido</strong><span>O cliente escolhe o carro e as datas de retirada e devolução.</span></li>
+        <li><strong>Análise financeira</strong><span>Um agente confere a renda do cliente e aprova ou reprova.</span></li>
+        <li><strong>Crédito opcional</strong><span>Com o pedido aprovado, um banco pode conceder o financiamento.</span></li>
+        <li><strong>Contrato em execução</strong><span>O cliente confirma o pedido aprovado e o aluguel começa.</span></li>
+    </ol>
 </main>
 </body>
 </html>

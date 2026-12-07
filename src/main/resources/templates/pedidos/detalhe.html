@@ -3,85 +3,98 @@
 <head th:replace="~{fragments/layout :: head('Pedido')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
-<main class="container mb-5">
+<main class="container">
     <div th:replace="~{fragments/layout :: mensagens}"></div>
 
-    <div class="card mb-4">
-        <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start">
-                <h1 class="h4 card-title" th:text="${pedido.automovelDescricao}"></h1>
-                <span th:replace="~{fragments/layout :: status(${pedido.status})}"></span>
-            </div>
-            <dl class="row mb-0">
-                <dt class="col-sm-3">Cliente</dt><dd class="col-sm-9" th:text="${pedido.clienteNome}"></dd>
-                <dt class="col-sm-3">Proprietário</dt>
-                <dd class="col-sm-9" th:text="${pedido.proprietarioAutomovel.nome + ' (' + pedido.proprietarioAutomovel.tipo.descricao + ')'}"></dd>
-                <dt class="col-sm-3">Período</dt>
-                <dd class="col-sm-9" th:text="${#temporals.format(pedido.dataInicio, 'dd/MM/yyyy') + ' a ' + #temporals.format(pedido.dataFim, 'dd/MM/yyyy') + ' (' + pedido.quantidadeDiarias + ' diárias)'}"></dd>
-                <dt class="col-sm-3">Valor total</dt>
-                <dd class="col-sm-9" th:text="${'R$ ' + #numbers.formatDecimal(pedido.valorTotal, 1, 'POINT', 2, 'COMMA')}"></dd>
-                <dt class="col-sm-3">Criado em</dt>
-                <dd class="col-sm-9" th:text="${#temporals.format(pedido.dataCriacao, 'dd/MM/yyyy HH:mm')}"></dd>
-                <th:block th:if="${pedido.agenteResponsavelNome != null}">
-                    <dt class="col-sm-3">Agente responsável</dt>
-                    <dd class="col-sm-9" th:text="${pedido.agenteResponsavelNome}"></dd>
-                </th:block>
-            </dl>
+    <div class="pedido-topo">
+        <div>
+            <h1 th:text="${pedido.automovelDescricao}"></h1>
+            <p class="text-muted mb-0"
+               th:text="${'Pedido de ' + pedido.clienteNome + ', feito em ' + #temporals.format(pedido.dataCriacao, 'dd/MM/yyyy HH:mm')}"></p>
+        </div>
+        <span th:replace="~{fragments/layout :: status(${pedido.status})}"></span>
+    </div>
+
+    <section class="trajeto" aria-label="Período do aluguel">
+        <div class="trajeto__data">
+            <small>Retirada</small>
+            <strong th:text="${#temporals.format(pedido.dataInicio, 'dd/MM/yyyy')}"></strong>
+        </div>
+        <div class="trajeto__faixa"><span th:text="${pedido.quantidadeDiarias + ' diárias'}"></span></div>
+        <div class="trajeto__data">
+            <small>Devolução</small>
+            <strong th:text="${#temporals.format(pedido.dataFim, 'dd/MM/yyyy')}"></strong>
+        </div>
+        <div class="trajeto__total">
+            <small th:text="${'R$ ' + #numbers.formatDecimal(pedido.valorDiaria, 1, 'POINT', 2, 'COMMA') + ' por dia'}"></small>
+            <strong th:text="${'R$ ' + #numbers.formatDecimal(pedido.valorTotal, 1, 'POINT', 2, 'COMMA')}"></strong>
+        </div>
+    </section>
+
+    <div class="acoes">
+        <a th:if="${podeConcederContrato}" class="btn btn-primary"
+           th:href="@{/contratos/novo(pedidoId=${pedido.id})}">Conceder contrato de crédito</a>
+        <a th:if="${!ehDono and pedido.editavel}" class="btn btn-primary"
+           th:href="@{/avaliacoes/{id}(id=${pedido.id})}">Avaliar pedido</a>
+        <th:block th:if="${ehDono}">
+            <form th:if="${pedido.confirmavel}" th:action="@{/pedidos/{id}/confirmar(id=${pedido.id})}" method="post">
+                <button class="btn btn-primary" type="submit">Confirmar e iniciar contrato</button>
+            </form>
+            <a th:if="${pedido.editavel}" class="btn btn-outline-primary"
+               th:href="@{/pedidos/{id}/editar(id=${pedido.id})}">Editar período</a>
+            <form th:if="${pedido.cancelavel}" th:action="@{/pedidos/{id}/cancelar(id=${pedido.id})}" method="post"
+                  onsubmit="return confirm('Cancelar este pedido?');">
+                <button class="btn btn-outline-danger" type="submit">Cancelar pedido</button>
+            </form>
+            <a class="btn btn-link" th:href="@{/pedidos}">Voltar para meus pedidos</a>
+        </th:block>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <section class="painel">
+                <h2>Andamento</h2>
+                <ol class="linha-tempo">
+                    <li th:each="h : ${pedido.historicoStatus}">
+                        <span th:replace="~{fragments/layout :: status(${h.status})}"></span>
+                        <small th:text="${#temporals.format(h.dataAlteracao, 'dd/MM/yyyy HH:mm') + ', por ' + h.alteradoPor}"></small>
+                    </li>
+                </ol>
+            </section>
+            <section class="painel">
+                <h2>Automóvel</h2>
+                <dl class="dados">
+                    <dt>Proprietário</dt>
+                    <dd th:text="${pedido.proprietarioAutomovel.nome + ' (' + pedido.proprietarioAutomovel.tipo.descricao + ')'}"></dd>
+                    <th:block th:if="${pedido.agenteResponsavelNome != null}">
+                        <dt>Agente responsável</dt>
+                        <dd th:text="${pedido.agenteResponsavelNome}"></dd>
+                    </th:block>
+                </dl>
+            </section>
+        </div>
+
+        <div class="col-lg-7">
+            <section class="painel">
+                <h2>Avaliação financeira</h2>
+                <dl class="dados" th:if="${pedido.avaliacao != null}">
+                    <dt>Parecer</dt><dd th:text="${pedido.avaliacao.parecer.descricao}"></dd>
+                    <dt>Agente</dt><dd th:text="${pedido.avaliacao.agenteNome}"></dd>
+                    <dt>Data da análise</dt>
+                    <dd th:text="${#temporals.format(pedido.avaliacao.dataAnalise, 'dd/MM/yyyy HH:mm')}"></dd>
+                    <dt>Justificativa</dt><dd th:text="${pedido.avaliacao.observacao}"></dd>
+                </dl>
+                <p class="text-muted mb-0" th:if="${pedido.avaliacao == null}">
+                    Ainda não avaliado. Um agente vai analisar a renda do cliente e registrar o parecer.
+                </p>
+            </section>
+
+            <section class="painel" th:if="${contrato != null}">
+                <h2>Contrato de crédito</h2>
+                <th:block th:replace="~{contratos/dados :: dados(${contrato})}"></th:block>
+            </section>
         </div>
     </div>
-
-    <div class="card mb-4" th:if="${pedido.avaliacao != null}">
-        <div class="card-body">
-            <h2 class="h5">Avaliação financeira</h2>
-            <dl class="row mb-0">
-                <dt class="col-sm-3">Parecer</dt><dd class="col-sm-9" th:text="${pedido.avaliacao.parecer.descricao}"></dd>
-                <dt class="col-sm-3">Agente</dt><dd class="col-sm-9" th:text="${pedido.avaliacao.agenteNome}"></dd>
-                <dt class="col-sm-3">Data da análise</dt>
-                <dd class="col-sm-9" th:text="${#temporals.format(pedido.avaliacao.dataAnalise, 'dd/MM/yyyy HH:mm')}"></dd>
-                <dt class="col-sm-3">Justificativa</dt><dd class="col-sm-9" th:text="${pedido.avaliacao.observacao}"></dd>
-            </dl>
-        </div>
-    </div>
-
-    <div class="card mb-4" th:if="${contrato != null}">
-        <div class="card-body">
-            <h2 class="h5">Contrato de crédito</h2>
-            <th:block th:replace="~{contratos/dados :: dados(${contrato})}"></th:block>
-        </div>
-    </div>
-
-    <a th:if="${podeConcederContrato}" class="btn btn-primary mb-4"
-       th:href="@{/contratos/novo(pedidoId=${pedido.id})}">Conceder contrato de crédito</a>
-
-    <a th:if="${!ehDono and pedido.editavel}" class="btn btn-primary mb-4"
-       th:href="@{/avaliacoes/{id}(id=${pedido.id})}">Avaliar pedido</a>
-
-    <div class="d-flex gap-2 mb-4" th:if="${ehDono}">
-        <a th:if="${pedido.editavel}" class="btn btn-outline-primary"
-           th:href="@{/pedidos/{id}/editar(id=${pedido.id})}">Editar período</a>
-        <form th:if="${pedido.confirmavel}" th:action="@{/pedidos/{id}/confirmar(id=${pedido.id})}" method="post">
-            <button class="btn btn-primary" type="submit">Confirmar e iniciar contrato</button>
-        </form>
-        <form th:if="${pedido.cancelavel}" th:action="@{/pedidos/{id}/cancelar(id=${pedido.id})}" method="post"
-              onsubmit="return confirm('Cancelar este pedido?');">
-            <button class="btn btn-outline-danger" type="submit">Cancelar pedido</button>
-        </form>
-        <a class="btn btn-secondary" th:href="@{/pedidos}">Voltar</a>
-    </div>
-
-    <h2 class="h5">Histórico de status</h2>
-    <table class="table table-sm bg-white">
-        <thead>
-        <tr><th>Data</th><th>Status</th><th>Responsável</th></tr>
-        </thead>
-        <tbody>
-        <tr th:each="h : ${pedido.historicoStatus}">
-            <td th:text="${#temporals.format(h.dataAlteracao, 'dd/MM/yyyy HH:mm')}"></td>
-            <td><span th:replace="~{fragments/layout :: status(${h.status})}"></span></td>
-            <td th:text="${h.alteradoPor}"></td>
-        </tr>
-        </tbody>
-    </table>
 </main>
 </body>
 </html>

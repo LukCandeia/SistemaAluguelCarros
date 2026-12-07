@@ -4,33 +4,35 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <main class="container">
-    <h1 class="h3 mb-3">Catálogo de automóveis</h1>
+    <div class="cabecalho-pagina">
+        <h1>Catálogo de automóveis</h1>
+        <a class="btn btn-outline-primary" th:href="@{/automoveis/novo}">Anunciar meu automóvel</a>
+    </div>
     <div th:replace="~{fragments/layout :: mensagens}"></div>
 
-    <p th:if="${#lists.isEmpty(automoveis)}" class="text-muted">Nenhum automóvel disponível no momento.</p>
+    <p th:if="${#lists.isEmpty(automoveis)}" class="vazio-orientacao">
+        Nenhum automóvel disponível no momento. Cadastre um em
+        <a th:href="@{/automoveis/meus}">Meus automóveis</a> para que ele apareça aqui.
+    </p>
 
-    <div class="row g-3">
-        <div class="col-md-4" th:each="a : ${automoveis}">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h2 class="h5 card-title" th:text="${a.marca + ' ' + a.modelo}"></h2>
-                    <p class="card-subtitle text-muted mb-2" th:text="${a.ano}"></p>
-                    <p class="mb-1">
-                        <strong th:text="${'R$ ' + #numbers.formatDecimal(a.valorDiaria, 1, 'POINT', 2, 'COMMA')}"></strong>
-                        por dia
-                    </p>
-                    <p class="small text-muted mb-0">
-                        <span th:text="${a.proprietario.tipo.descricao}"></span>:
-                        <span th:text="${a.proprietario.nome}"></span>
-                        <span th:if="${a.proprietario.mesmoQue(eu)}" class="badge bg-info text-dark">Seu</span>
-                    </p>
-                </div>
-                <div class="card-footer bg-white">
-                    <a class="btn btn-sm btn-outline-primary" th:href="@{/automoveis/{id}(id=${a.id})}">Detalhes</a>
-                </div>
+    <ul class="patio" th:unless="${#lists.isEmpty(automoveis)}">
+        <li class="vaga" th:each="a : ${automoveis}">
+            <span th:replace="~{fragments/layout :: placa(${a.placa}, null)}"></span>
+            <div>
+                <h2 class="vaga__modelo">
+                    <span th:text="${a.marca + ' ' + a.modelo + ' ' + a.ano}"></span>
+                    <span th:if="${a.proprietario.mesmoQue(eu)}" class="marca-seu">Seu</span>
+                </h2>
+                <p class="vaga__dono" th:text="${a.proprietario.tipo.descricao + ': ' + a.proprietario.nome}"></p>
             </div>
-        </div>
-    </div>
+            <p class="vaga__preco mb-0">
+                <span th:text="${'R$ ' + #numbers.formatDecimal(a.valorDiaria, 1, 'POINT', 2, 'COMMA')}"></span>
+                <small>por dia</small>
+            </p>
+            <a class="btn btn-outline-primary" th:href="@{/automoveis/{id}(id=${a.id})}"
+               th:attr="aria-label=${'Ver ' + a.marca + ' ' + a.modelo}">Ver detalhes</a>
+        </li>
+    </ul>
 </main>
 </body>
 </html>
