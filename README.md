@@ -406,9 +406,9 @@ com **JUnit 5**, **Mockito** e **AssertJ**, além de um teste de carga do contex
 
 ## Autores
 
-| Nome | GitHub | LinkedIn | E-mail |
-|---|---|---|---|
-| Lukas Candeia | [@LukCandeia](https://github.com/LukCandeia) | _a preencher_ | _a preencher_ |
+| Nome | GitHub | E-mail |
+|---|---|---|
+| Lukas Candeia | [@LukCandeia](https://github.com/LukCandeia) | [Lukasnathan62@gmail.com](mailto:Lukasnathan62@gmail.com) |
 
 ---
 
